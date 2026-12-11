@@ -309,6 +309,20 @@ main:focus{outline:none}
 .cta-sub{max-width:60ch;margin-left:auto;margin-right:auto}
 #bookPanel .book-summary{margin:0.85rem 1rem 0;font-size:0.95rem;line-height:1.55;max-width:none;opacity:1;transform:none}
 #bookPanel.is-error .metric-row,#bookPanel.is-error .mini-chart,#bookPanel.is-error .curve-axis,#bookPanel.is-error .fv-note{display:none}
+/* U-LANDING-CRIT5-20261212: book mix line; phone order heading, panel, record, risk, intro */
+.fv-mix{font-size:0.8rem;color:var(--text);line-height:1.6;margin-bottom:0.75rem}
+.fv-mix:empty{display:none}
+.fv-mix b{color:var(--white);font-weight:600}
+#bookPanel.is-error .fv-mix{display:none}
+@media(max-width:900px){
+  .book-layout{gap:1.5rem}
+  .book-copy{display:contents}
+  .book-copy .section-h{order:0;margin-bottom:0}
+  #bookPanel{order:1}
+  #bkAll{order:2;margin-top:0}
+  .book-copy .risk-line{order:3;margin-top:0}
+  .book-copy .section-sub{order:4}
+}
 </style>
 </head>
 <body>
@@ -384,6 +398,7 @@ main:focus{outline:none}
       <div class="fv-body">
         <p class="fv-state" id="bookState" role="status">Loading the paper book…</p>
         <button type="button" class="book-tab book-retry" id="bkRetry" hidden>Try again</button>
+        <p class="fv-mix" id="bkMix"></p>
         <div class="metric-row"><span class="mr-label">Closed trades</span><span class="mr-val neu" id="bkTrades">—</span></div>
         <div class="metric-row"><span class="mr-label">Win rate</span><span class="mr-val neu" id="bkWin">—</span></div>
         <div class="metric-row"><span class="mr-label">Net P&amp;L after fees</span><span class="mr-val neu" id="bkPnl">—</span></div>
@@ -413,11 +428,11 @@ main:focus{outline:none}
 <section id="sessions" class="section">
   <div class="section-inner">
     <h2 class="section-h reveal">THREE SESSIONS.<br>ONE RULEBOOK.</h2>
-    <p class="section-sub reveal">Each window opens as a major market does, when volume arrives. The same rules run in every session.</p>
+    <p class="section-sub reveal">Three fixed windows a day, shown in your own time. The same rules run in every session.</p>
     <div class="sessions-wrap">
-      <div class="sess-card glass-card pl reveal"><div class="sess-accent"></div><div class="sess-time">05:45 SGT · Pre-European Open</div><div class="sess-icon">🌅</div><h3>PRE-LONDON</h3><p>Runs ahead of the European open, looking for a directional break.</p></div>
-      <div class="sess-card glass-card lo reveal"><div class="sess-accent"></div><div class="sess-time">15:45 SGT · EU Session Peak</div><div class="sess-icon">🏛️</div><h3>LONDON</h3><p>Peak European volume.</p></div>
-      <div class="sess-card glass-card ny reveal"><div class="sess-accent"></div><div class="sess-time">20:45 SGT · US Institutional Flow</div><div class="sess-icon">🗽</div><h3>NEW YORK</h3><p>The US open, when liquidity is deepest.</p></div>
+      <div class="sess-card glass-card pl reveal"><div class="sess-accent"></div><div class="sess-time"><span class="sess-clock" data-utc="21:45">05:45 SGT</span> · Before Asian markets open</div><div class="sess-icon">🌅</div><h3>PRE-LONDON</h3><p>The first window of the day, looking for a directional break before Asia trades.</p></div>
+      <div class="sess-card glass-card lo reveal"><div class="sess-accent"></div><div class="sess-time"><span class="sess-clock" data-utc="07:45">15:45 SGT</span> · Around the London open</div><div class="sess-icon">🏛️</div><h3>LONDON</h3><p>Europe's trading day begins.</p></div>
+      <div class="sess-card glass-card ny reveal"><div class="sess-accent"></div><div class="sess-time"><span class="sess-clock" data-utc="12:45">20:45 SGT</span> · Before the US open</div><div class="sess-icon">🗽</div><h3>NEW YORK</h3><p>Runs ahead of the US stock market open.</p></div>
     </div>
   </div>
 </section>
@@ -440,7 +455,7 @@ main:focus{outline:none}
     <div class="faq-list">
       <details class="faq" name="faq"><summary><h3>Do I need to be online when the bot trades?</h3></summary><p>No. With SUTAMM on, the bot executes when every entry condition is met. With SUTAMM off, you get a Telegram card with EXECUTE and SKIP buttons; if you don't answer within 10 minutes, the trade is skipped.</p></details>
       <details class="faq" name="faq"><summary><h3>Is my BingX API key safe?</h3></summary><p>It's encrypted with AES-256-GCM and stored on the bot's server, and the plain key is never sent anywhere else. Give it read and trade permissions only and switch withdrawals off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></details>
-      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. Four optional automated strategies, separate from the session scans, trade on their own schedules when you switch them on.</p></details>
+      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The operator's book also runs four automated strategies (QuadRot, POC VP, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet.</p></details>
       <details class="faq" name="faq"><summary><h3>Do I need a new BingX account?</h3></summary><p>No. You link the BingX account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
       <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, losses included. REAL mode places real orders on your BingX account.</p></details>
       <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active BingX USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
