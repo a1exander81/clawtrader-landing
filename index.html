@@ -188,7 +188,7 @@ footer{padding:2.5rem 2.5rem;border-top:1px solid var(--border);display:flex;jus
 html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:900px){
   #hero{grid-template-columns:1fr;padding:5rem 1.25rem 3rem;text-align:center;gap:2rem}
-  .hero-right{display:none}.hero-glow{display:none}.hero-desc{max-width:100%}.hero-actions{justify-content:center}.hero-numbers{justify-content:center}
+  .hero-glow{display:none}.hero-desc{max-width:100%}.hero-actions{justify-content:center}.hero-numbers{justify-content:center}
   nav{padding:0.85rem 1.25rem}
   .menu-btn{display:flex}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:0.25rem 1.25rem 1rem;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 16px 32px rgba(0,0,0,0.35)}
@@ -199,8 +199,6 @@ html,body{max-width:100%;overflow-x:hidden}
   .section{padding:4.5rem 1.25rem}#findus{padding:4.5rem 1.25rem}
   .how-grid,.sessions-wrap,.social-cards{grid-template-columns:1fr;gap:1.25rem}
   .feat-list{grid-template-columns:1fr}
-  .book-layout{grid-template-columns:1fr;gap:2rem}
-  .join-note{margin:-1.75rem 0 2.25rem}
   footer{flex-direction:column;text-align:center;padding:2rem 1.25rem}
   .footer-links{flex-wrap:wrap;justify-content:center;gap:1rem}
 }
@@ -257,6 +255,25 @@ html,body{max-width:100%;overflow-x:hidden}
 .book-tab:not([aria-pressed="true"]):hover{color:var(--white);border-color:var(--text)}
 .book-tab[aria-pressed="true"]{background:var(--claw);border-color:var(--claw);color:var(--on-claw)}
 .book-tab[hidden]{display:none}
+/* U-LANDING-CRIT2-20261211: phone rules after the base rules they change; book load states */
+.book-tab:disabled{cursor:default;opacity:0.55}
+.book-tab:disabled:hover{color:var(--text);border-color:var(--border)}
+.book-tab[aria-pressed="true"]:disabled{opacity:0.7}
+html:not(.js) .book-tabs{display:none}
+.book-retry{margin:0.25rem 0 0.75rem;color:var(--white)}
+.book-retry[hidden]{display:none}
+/* U-LANDING-CRIT2-POLISH-20261211 */
+@media(max-width:900px){
+  .book-layout{grid-template-columns:1fr;gap:2rem}
+  .join-note{margin:-1.75rem 0 2.25rem}
+  .hero-right{width:100%}
+  .tg-card{margin:0 auto;text-align:left;box-shadow:0 24px 48px rgba(0,0,0,0.45)}
+}
+@media(max-width:600px){
+  .tg-body{padding:1rem 1rem 0.5rem}
+  .tg-rows div{grid-template-columns:4.5rem 1fr}
+  .tg-btns{padding:0.75rem 1rem 1rem}
+}
 </style>
 </head>
 <body>
@@ -330,6 +347,7 @@ html,body{max-width:100%;overflow-x:hidden}
       <div class="book-tabs" role="group" aria-label="Choose a paper book"><button type="button" class="book-tab" data-venue="bingx" aria-pressed="true">BingX <span>· now</span></button><button type="button" class="book-tab" data-venue="bybit" aria-pressed="false">Bybit <span>· archive</span></button><button type="button" class="book-tab" data-venue="hyperliquid" aria-pressed="false">Hyperliquid</button></div>
       <div class="fv-body">
         <p class="fv-state" id="bookState" role="status">Loading the paper book…</p>
+        <button type="button" class="book-tab book-retry" id="bkRetry" hidden>Try again</button>
         <div class="metric-row"><span class="mr-label">Closed trades</span><span class="mr-val neu" id="bkTrades">—</span></div>
         <div class="metric-row"><span class="mr-label">Win rate</span><span class="mr-val neu" id="bkWin">—</span></div>
         <div class="metric-row"><span class="mr-label">Net P&amp;L, closed trades, after fees</span><span class="mr-val neu" id="bkPnl">—</span></div>
@@ -338,7 +356,7 @@ html,body{max-width:100%;overflow-x:hidden}
         <div class="mini-chart"><svg id="bkCurve" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Paper balance over time"></svg></div>
         <div class="curve-axis"><span id="bkStart"></span><span id="bkLow"></span><span id="bkEnd"></span></div>
         <p class="fv-note"><span id="bkNote">Paper trading from a $10,000 start.</span> Not real money. Fees and losses included. Last closed trade: <span id="bkLast">—</span>.</p>
-        <a class="fv-link" href="https://clawmimoto-backtests.vercel.app/?gate=anyone&amp;tg=7093901111&amp;x=tg7093901111&amp;pid=CM-7093901111-tg7093901111-edc0a79a" target="_blank" rel="noopener">See every trade →</a>
+        <a class="fv-link" href="https://clawmimoto-backtests.vercel.app/?gate=anyone&amp;tg=7093901111&amp;x=tg7093901111&amp;pid=CM-7093901111-tg7093901111-edc0a79a" target="_blank" rel="noopener">See every trade, all three books in one list&nbsp;→</a>
         <noscript><p class="fv-note">Turn on JavaScript to load the figures, or open the full book with the link above.</p></noscript>
       </div>
     </div>
