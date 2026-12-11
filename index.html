@@ -60,7 +60,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .hero-h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3.5rem,7vw,6.5rem);line-height:0.95;letter-spacing:0.01em;margin-bottom:1.5rem;animation:fadeUp 0.5s ease 0.1s both}
 .hero-h1 .dim{color:rgba(238,242,255,0.42)}
 [data-theme="light"] .hero-h1 .dim{color:rgba(13,18,36,0.5)}
-.hero-h1 .hot{background:linear-gradient(135deg,var(--claw),var(--claw2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-h1 .hot{color:var(--claw)}
 [data-theme="light"] .hero-h1 .hot{background:none;-webkit-text-fill-color:var(--claw-ink);color:var(--claw-ink)}
 .hero-desc{font-size:1rem;color:var(--text);line-height:1.8;font-weight:300;max-width:460px;margin-bottom:2.5rem;animation:fadeUp 0.5s ease 0.2s both}
 .hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;animation:fadeUp 0.5s ease 0.3s both;margin-bottom:3rem}
@@ -298,12 +298,21 @@ html:not(.js) .book-tabs{display:none}
   .book-tab{padding:0.35rem 0.4rem;line-height:1.25}
   .tab-sub{display:block}
   .tab-sub::before{content:none}
-  .fv-long,#bkLow .ax-d{display:none}
-  .curve-axis{font-size:0.68rem}
+  .fv-long,#bkLow .ax-d,#bkStart .ax-d{display:none}
 }
+/* U-LANDING-CRIT4-20261212: skip link, flat example buttons, phone summary in the panel, error state */
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:300;padding:0.6rem 1rem;border-radius:8px;background:var(--claw);color:var(--on-claw);font-weight:600;text-decoration:none}
+.skip-link:focus{top:1rem}
+main:focus{outline:none}
+.tg-btns span{background:none;border:1px dashed var(--border);color:var(--text);font-weight:500}
+.tg-why{text-wrap:pretty}
+.cta-sub{max-width:60ch;margin-left:auto;margin-right:auto}
+#bookPanel .book-summary{margin:0.85rem 1rem 0;font-size:0.95rem;line-height:1.55;max-width:none;opacity:1;transform:none}
+#bookPanel.is-error .metric-row,#bookPanel.is-error .mini-chart,#bookPanel.is-error .curve-axis,#bookPanel.is-error .fv-note{display:none}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
 <nav id="nav" aria-label="Main">
   <a href="#hero" class="nav-logo" aria-label="Clawmimoto, back to top">🦞 <span>CLAW<span class="acc">MIMOTO</span></span></a>
@@ -321,7 +330,7 @@ html:not(.js) .book-tabs{display:none}
   </div>
 </nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <section id="hero">
   <canvas id="wormhole-canvas"></canvas>
   <div class="hero-grid"></div>
@@ -334,7 +343,7 @@ html:not(.js) .book-tabs{display:none}
       <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill">📡 Join Channel</a>
       <a href="#book" class="btn-ghost">See the paper book</a>
     </div>
-    <p class="join-note">Access is by invitation: ask in the channel.</p>
+    <p class="join-note">@RightclawTrade is Clawmimoto's Telegram channel. Access is by invitation: ask there.</p>
     <div class="hero-numbers">
       <div><div class="hero-num-val">3<em>x</em></div><div class="hero-num-lbl">Daily Sessions</div></div>
       <div><div class="hero-num-val">0</div><div class="hero-num-lbl">LLMs in the scan</div></div>
@@ -404,11 +413,11 @@ html:not(.js) .book-tabs{display:none}
 <section id="sessions" class="section">
   <div class="section-inner">
     <h2 class="section-h reveal">THREE SESSIONS.<br>ONE RULEBOOK.</h2>
-    <p class="section-sub reveal">Each window opens as a major market does, when volume arrives. The same rules run in every session; only the reward-to-risk floor and the pairs change.</p>
+    <p class="section-sub reveal">Each window opens as a major market does, when volume arrives. The same rules run in every session.</p>
     <div class="sessions-wrap">
-      <div class="sess-card glass-card pl reveal"><div class="sess-accent"></div><div class="sess-time">05:45 SGT · Pre-European Open</div><div class="sess-icon">🌅</div><h3>PRE-LONDON</h3><p>Runs ahead of the European open, looking for a directional break. Tight stop, strict reward-to-risk gate.</p><div class="sess-meta"><div><div class="sm-val">2.5:1</div><div class="sm-lbl">Min reward:risk</div></div><div><div class="sm-val">BTC · ETH · SOL</div><div class="sm-lbl">Pairs</div></div></div></div>
-      <div class="sess-card glass-card lo reveal"><div class="sess-accent"></div><div class="sess-time">15:45 SGT · EU Session Peak</div><div class="sess-icon">🏛️</div><h3>LONDON</h3><p>Peak European volume. The strictest reward-to-risk floor of the three: 3 to 1.</p><div class="sess-meta"><div><div class="sm-val">3.0:1</div><div class="sm-lbl">Min reward:risk</div></div><div><div class="sm-val">BTC · ETH · SOL · BNB</div><div class="sm-lbl">Pairs</div></div></div></div>
-      <div class="sess-card glass-card ny reveal"><div class="sess-accent"></div><div class="sess-time">20:45 SGT · US Institutional Flow</div><div class="sess-icon">🗽</div><h3>NEW YORK</h3><p>The US open. BTC and ETH only, where liquidity is deepest.</p><div class="sess-meta"><div><div class="sm-val">2.5:1</div><div class="sm-lbl">Min reward:risk</div></div><div><div class="sm-val">BTC · ETH</div><div class="sm-lbl">Pairs</div></div></div></div>
+      <div class="sess-card glass-card pl reveal"><div class="sess-accent"></div><div class="sess-time">05:45 SGT · Pre-European Open</div><div class="sess-icon">🌅</div><h3>PRE-LONDON</h3><p>Runs ahead of the European open, looking for a directional break.</p></div>
+      <div class="sess-card glass-card lo reveal"><div class="sess-accent"></div><div class="sess-time">15:45 SGT · EU Session Peak</div><div class="sess-icon">🏛️</div><h3>LONDON</h3><p>Peak European volume.</p></div>
+      <div class="sess-card glass-card ny reveal"><div class="sess-accent"></div><div class="sess-time">20:45 SGT · US Institutional Flow</div><div class="sess-icon">🗽</div><h3>NEW YORK</h3><p>The US open, when liquidity is deepest.</p></div>
     </div>
   </div>
 </section>
@@ -435,25 +444,10 @@ html:not(.js) .book-tabs{display:none}
       <details class="faq" name="faq"><summary><h3>Do I need a new BingX account?</h3></summary><p>No. You link the BingX account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
       <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, losses included. REAL mode places real orders on your BingX account.</p></details>
       <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active BingX USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
-      <details class="faq" name="faq"><summary><h3>Does the bot use AI?</h3></summary><p>No. Setups come from fixed chart rules based on smart-money concepts (the 4-hour trend, 1-hour agreement, 5-minute confirmation) with a strict reward-to-risk gate. No language model decides a trade.</p></details>
+      <details class="faq" name="faq"><summary><h3>Does the bot use AI?</h3></summary><p>Not to pick trades. Setups come from fixed chart rules based on smart-money concepts (the 4-hour trend, 1-hour agreement, 5-minute confirmation) with a minimum reward-to-risk. No language model decides a trade. An optional AI Assist, off by default, can add written commentary, but it never changes a signal or places an order.</p></details>
     </div>
   </div>
 </section>
-<section id="findus" style="background:var(--surface);border-top:1px solid var(--border)">
-  <div class="section-inner">
-    <h2 class="section-h reveal">FIND US.<br>JOIN THE HUNT.</h2>
-    <p class="section-sub reveal">Session alerts, trade cards and the public paper book. Find us here.</p>
-    <div class="social-cards">
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="social-card glass-card reveal" style="text-decoration:none;color:var(--white)">
-        <div class="social-logo-wrap tg-bg"><svg viewBox="0 0 24 24" width="34" height="34" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
-        <h3>ON TELEGRAM</h3>
-        <p>Session alerts, trade cards and direct access to the community. News lands here first.</p>
-        <span class="social-tag">@RightclawTrade</span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <section id="cta">
   <div class="cta-inner">
     <h2 class="cta-h reveal">LET THE<br><span class="cta-acc">RULES</span><br>TRADE.</h2>
