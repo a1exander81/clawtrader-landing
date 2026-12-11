@@ -164,7 +164,7 @@ window.addEventListener("scroll",()=>{
   const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdXlwbnFzbXl4emFjY2hiaXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Nzg2MDUsImV4cCI6MjA5MjU1NDYwNX0.H8RbnYbUb55jr0RnOVpca2wkYgv_jKs8NuUHjruqWls"
   const TG="7093901111",START=10000,PAGE=1000
   const $=id=>document.getElementById(id)
-  const state=$("bookState"),tabs=[...document.querySelectorAll(".book-tab")]
+  const state=$("bookState"),retry=$("bkRetry"),tabs=[...document.querySelectorAll(".book-tab[data-venue]")]
   const money=n=>(n<0?"-$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
   const bal=n=>"$"+Math.round(n).toLocaleString("en-US")
   const day=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""
@@ -174,7 +174,7 @@ window.addEventListener("scroll",()=>{
     bybit:{label:"archived Bybit",note:(a,b)=>"Archived. Priced from Bybit from "+a+" until the bot left Bybit on "+b+"."},
     hyperliquid:{label:"Hyperliquid",note:(a,b)=>"A separate paper book priced from Hyperliquid, run alongside the main one since "+a+"."}
   }
-  let byVenue={}
+  let byVenue={},loaded=false,fromRetry=false
   async function page(off,signal){
     const r=await fetch(API+"trades?select=venue,profit_abs,close_date,open_date,is_open&user_id=eq."+TG+"&order=id.asc&limit="+PAGE+"&offset="+off,
       {headers:{apikey:KEY,Authorization:"Bearer "+KEY},signal})
@@ -205,6 +205,7 @@ window.addEventListener("scroll",()=>{
       +(lo<START?", lowest "+bal(lo)+" on "+day(dates[low]):"")+". Red where the balance is below its $10,000 start.")
   }
   function show(venue){
+    if(!loaded)return
     tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.venue===venue)))
     const rows=byVenue[venue]||[],book=BOOKS[venue]
     const closed=rows.filter(r=>!r.is_open).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)))
@@ -235,18 +236,30 @@ window.addEventListener("scroll",()=>{
     drawCurve(curve,[first,...closed.map(r=>r.close_date)])
   }
   tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.venue)))
-  ;(async()=>{
+  async function load(){
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000)
+    loaded=false;retry.disabled=true
+    state.textContent="Loading the paper book…"
+    tabs.forEach(t=>{t.hidden=false;t.disabled=true})
     try{
       const rows=[]
       for(let off=0;off<50000;off+=PAGE){const b=await page(off,ctl.signal);rows.push(...b);if(b.length<PAGE)break}
       byVenue={}
       rows.forEach(r=>{const v=BOOKS[r.venue]?r.venue:"bybit";(byVenue[v]=byVenue[v]||[]).push(r)})
-      tabs.forEach(t=>{t.hidden=!byVenue[t.dataset.venue]})
+      loaded=true
+      const refocus=fromRetry;fromRetry=false
+      retry.hidden=true;retry.disabled=false
+      tabs.forEach(t=>{t.hidden=!byVenue[t.dataset.venue];t.disabled=false})
       $("bkUpdated").textContent="updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
       show(byVenue.bingx?"bingx":Object.keys(byVenue)[0]||"bingx")
+      if(refocus){const on=tabs.find(t=>t.getAttribute("aria-pressed")==="true");if(on)on.focus()}
     }catch(e){
-      state.textContent="Couldn’t load the paper books just now. The full record is one tap away below."
+      tabs.forEach(t=>{t.hidden=true})
+      state.textContent="Couldn’t load the paper books just now. Try again, or open the full trade list below."
+      retry.hidden=false;retry.disabled=false
+      if(fromRetry){fromRetry=false;retry.focus()}
     }finally{clearTimeout(timer)}
-  })()
+  }
+  retry.addEventListener("click",()=>{fromRetry=true;load()})
+  load()
 })();
