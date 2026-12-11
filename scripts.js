@@ -172,7 +172,7 @@ window.addEventListener("scroll",()=>{
   const BOOKS={
     bingx:{label:"current BingX",note:(a,b)=>"The current book, priced from BingX. It started on "+a+", when the bot moved from Bybit to BingX."},
     bybit:{label:"archived Bybit",note:(a,b)=>"Archived. Priced from Bybit from "+a+" until the bot left Bybit on "+b+"."},
-    hyperliquid:{label:"Hyperliquid",note:(a,b)=>"A separate paper book priced from Hyperliquid, run alongside the main one since "+a+"."}
+    hyperliquid:{label:"Hyperliquid side",note:(a,b)=>"A separate paper book priced from Hyperliquid, run alongside the main one since "+a+"."}
   }
   let byVenue={},loaded=false,fromRetry=false
   async function page(off,signal){
@@ -198,17 +198,35 @@ window.addEventListener("scroll",()=>{
       +(lo<START?'<path d="M'+x(low)+',2 L'+x(low)+',58" style="stroke:var(--down);stroke-opacity:0.55" stroke-dasharray="2 3" fill="none"/>':"")
       +'<path d="'+line+'" clip-path="url(#bkAbove)" style="stroke:var(--teal)" stroke-width="1.5" fill="none"/>'
       +'<path d="'+line+'" clip-path="url(#bkBelow)" style="stroke:var(--down)" stroke-width="1.5" fill="none"/>'
-    $("bkStart").textContent=bal(START)+" · "+day(dates[0])
-    $("bkLow").textContent=lo<START?"low "+bal(lo)+" · "+day(dates[low]):""
-    $("bkEnd").textContent=bal(c[c.length-1])+" · "+day(dates[dates.length-1])
+    const ax=(v,d)=>bal(v)+'<span class="ax-d"> · '+day(d)+"</span>"
+    $("bkStart").innerHTML=ax(START,dates[0])
+    $("bkLow").innerHTML=lo<START?"low "+ax(lo,dates[low]):""
+    $("bkEnd").innerHTML=ax(c[c.length-1],dates[dates.length-1])
     svg.setAttribute("aria-label","Paper balance over "+(c.length-1).toLocaleString("en-US")+" closed trades: from "+bal(START)+" to "+bal(c[c.length-1])
       +(lo<START?", lowest "+bal(lo)+" on "+day(dates[low]):"")+". Red where the balance is below its $10,000 start.")
+  }
+  function stats(rows){
+    const closed=rows.filter(r=>!r.is_open).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)))
+    const pnl=closed.map(r=>+r.profit_abs||0),curve=[START]
+    let eq=START,peak=START,dd=0
+    pnl.forEach(p=>{eq+=p;curve.push(eq);if(eq>peak)peak=eq;dd=Math.max(dd,(peak-eq)/peak)})
+    return{closed,pnl,curve,dd,first:rows.map(r=>r.open_date).filter(Boolean).sort()[0]}
+  }
+  function renderAll(){
+    const vs=Object.keys(byVenue),el=$("bkAll")
+    if(vs.length<2){el.textContent="";return}
+    let n=0,worst=null,first=null
+    vs.forEach(v=>{const s=stats(byVenue[v]);n+=s.closed.length
+      if(!worst||s.dd>worst.dd)worst={v,dd:s.dd}
+      if(s.first&&(!first||s.first<first))first=s.first})
+    el.textContent=(vs.length===3?"All three books":"All "+vs.length+" books")+" together: "+n.toLocaleString("en-US")
+      +" closed paper trades since "+long(first)+". The worst drawdown in any of them was "+(worst.dd*100).toFixed(1)+"%, in the "+BOOKS[worst.v].label+" book."
   }
   function show(venue){
     if(!loaded)return
     tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.venue===venue)))
     const rows=byVenue[venue]||[],book=BOOKS[venue]
-    const closed=rows.filter(r=>!r.is_open).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)))
+    const {closed,pnl,curve,dd}=stats(rows)
     set("bkOpen",String(rows.length-closed.length),"neu")
     const first=rows.map(r=>r.open_date).filter(Boolean).sort()[0]
     clear()
@@ -218,10 +236,7 @@ window.addEventListener("scroll",()=>{
       return
     }
     state.textContent=""
-    const pnl=closed.map(r=>+r.profit_abs||0),net=pnl.reduce((a,b)=>a+b,0),wins=pnl.filter(p=>p>0).length
-    let eq=START,peak=START,dd=0
-    const curve=[START]
-    pnl.forEach(p=>{eq+=p;curve.push(eq);if(eq>peak)peak=eq;dd=Math.max(dd,(peak-eq)/peak)})
+    const net=pnl.reduce((a,b)=>a+b,0),wins=pnl.filter(p=>p>0).length
     const lastClose=closed[closed.length-1].close_date
     const pct=net/START*100
     set("bkTrades",closed.length.toLocaleString("en-US"),"neu")
@@ -239,7 +254,7 @@ window.addEventListener("scroll",()=>{
   async function load(){
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000)
     loaded=false;retry.disabled=true
-    state.textContent="Loading the paper book…"
+    state.textContent="Loading the paper book…";$("bkAll").textContent=""
     tabs.forEach(t=>{t.hidden=false;t.disabled=true})
     try{
       const rows=[]
@@ -252,6 +267,7 @@ window.addEventListener("scroll",()=>{
       tabs.forEach(t=>{t.hidden=!byVenue[t.dataset.venue];t.disabled=false})
       $("bkUpdated").textContent="updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
       show(byVenue.bingx?"bingx":Object.keys(byVenue)[0]||"bingx")
+      renderAll()
       if(refocus){const on=tabs.find(t=>t.getAttribute("aria-pressed")==="true");if(on)on.focus()}
     }catch(e){
       tabs.forEach(t=>{t.hidden=true})
