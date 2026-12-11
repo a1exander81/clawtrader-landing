@@ -1,3 +1,4 @@
+/* U-LANDING-CRIT1-20261211: wallet, tilt, magnetic and ticker scripts removed; quieter canvas; book section script. */
 /* U-LANDING-AUDIT1-20261211: reduced-motion support, canvas paused off-screen, FAQ library removed,
    missing semicolons fixed (two IIFEs were being called as functions), phone menu,
    and the real MOCK paper book in place of the hardcoded "live" panel. */
@@ -25,11 +26,11 @@ class Beam{
     this.arcLen=0.25+Math.random()*0.55
     this.width=0.8+Math.random()*2.5
     this.opacity=0
-    this.maxOpacity=0.03+Math.random()*0.07
+    this.maxOpacity=0.02+Math.random()*0.04
     this.life=init?Math.floor(Math.random()*300):0
     this.maxLife=180+Math.random()*250
     const r=Math.random()
-    this.hue=r<0.5?18+Math.random()*12:r<0.75?200+Math.random()*20:265+Math.random()*20
+    this.hue=r<0.65?18+Math.random()*12:210+Math.random()*15
     this.sat=65+Math.random()*30
     this.spiralR=0.75+Math.random()*0.5
     this.cx=canvas.width*(0.45+Math.random()*0.2)
@@ -74,13 +75,12 @@ class Beam{
     c.fill()
   }
 }
-const beams=Array.from({length:65},()=>new Beam())
+const beams=Array.from({length:28},()=>new Beam())
 let mX=0.5,mY=0.5
-document.addEventListener("mousemove",e=>{mX=e.clientX/innerWidth;mY=e.clientY/innerHeight})
 function drawGlow(){
   const cx=canvas.width*(0.5+mX*0.06),cy=canvas.height*(0.48+mY*0.05)
   const g=ctx.createRadialGradient(cx,cy,0,cx,cy,canvas.width*0.28)
-  g.addColorStop(0,"rgba(255,85,0,0.04)");g.addColorStop(0.5,"rgba(80,40,180,0.015)");g.addColorStop(1,"rgba(0,0,0,0)")
+  g.addColorStop(0,"rgba(255,85,0,0.04)");g.addColorStop(0.5,"rgba(255,128,64,0.01)");g.addColorStop(1,"rgba(0,0,0,0)")
   ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height)
 }
 function frame(){
@@ -99,31 +99,6 @@ else{
   // stop drawing while the hero is off-screen
   new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn&&!raf)animate()}).observe(document.getElementById("hero"))
 }
-function addTilt(sel){
-  document.querySelectorAll(sel).forEach(card=>{
-    card.addEventListener("mousemove",e=>{
-      const r=card.getBoundingClientRect()
-      const x=(e.clientX-r.left)/r.width-0.5
-      const y=(e.clientY-r.top)/r.height-0.5
-      card.style.transform=`perspective(500px) rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(14px) scale(1.03)`
-    })
-    card.addEventListener("mouseleave",()=>{
-      card.style.transform="perspective(500px) rotateY(0deg) rotateX(0deg) translateZ(0) scale(1)"
-    })
-  })
-}
-if(!RM){addTilt(".sess-card");addTilt(".feat-item");addTilt(".how-item");addTilt(".social-card")}
-if(innerWidth<=900&&!RM){
-  const cards=document.querySelectorAll(".sess-card,.feat-item,.social-card")
-  const mObs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      e.target.style.transform=e.isIntersecting
-        ?"perspective(500px) rotateY(0deg) rotateX(0deg)"
-        :"perspective(500px) rotateY(-3deg) rotateX(2deg)"
-    })
-  },{threshold:0.35})
-  cards.forEach(c=>mObs.observe(c))
-}
 const revEls=document.querySelectorAll(".reveal")
 const obs=new IntersectionObserver(entries=>{
   entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add("vis"),i*70)})
@@ -135,156 +110,6 @@ window.addEventListener("scroll",()=>{
 
 ;/* FAQ is native <details name="faq"> now: no accordion library or init needed.
    The leading semicolon keeps the scroll handler above from being called by the IIFE below. */
-
-/* ── Wallet Connect (multi-provider EVM, EIP-6963 discovery) ──
-   Detects every installed EVM wallet (MetaMask, OKX Wallet, Coinbase Wallet, Rabby,
-   Trust Wallet, etc.) via EIP-6963 announce/request, falls back to legacy
-   window.ethereum / window.ethereum.providers for wallets that haven't adopted 6963.
-   Remembers the chosen wallet by rdns for silent reconnect on reload.
-   Upgrade path: swap for Reown AppKit once REOWN_PROJECT_ID exists, for WalletConnect/mobile. */
-(function(){
-  const btn=document.getElementById("walletBtn")
-  const menu=document.getElementById("walletMenu")
-  const wrap=document.querySelector(".wallet-wrap")
-  if(!btn||!menu||!wrap)return
-
-  const SHORT=a=>a.slice(0,4)+"…"+a.slice(-3)
-  const CONNECTED_KEY="cm-wallet-connected"
-  const RDNS_KEY="cm-wallet-rdns"
-
-  const discovered=new Map()
-  let activeProvider=null
-  let activeAddress=null
-  let hovering=false
-
-  window.addEventListener("eip6963:announceProvider",e=>{
-    const {info,provider}=e.detail
-    discovered.set(info.rdns,{info,provider})
-  })
-  window.dispatchEvent(new Event("eip6963:requestProvider"))
-
-  function legacyList(){
-    const list=[]
-    const eth=window.ethereum
-    if(!eth)return list
-    const tag=p=>p.isMetaMask?{name:"MetaMask",rdns:"io.metamask"}
-      :(p.isOkxWallet||p.isOKExWallet)?{name:"OKX Wallet",rdns:"com.okex.wallet"}
-      :p.isCoinbaseWallet?{name:"Coinbase Wallet",rdns:"com.coinbase.wallet"}
-      :p.isRabby?{name:"Rabby",rdns:"io.rabby"}
-      :p.isTrust?{name:"Trust Wallet",rdns:"com.trustwallet.app"}
-      :{name:"Injected Wallet",rdns:"legacy.unknown"}
-    if(Array.isArray(eth.providers)&&eth.providers.length){
-      eth.providers.forEach(p=>{const t=tag(p);list.push({info:{name:t.name,rdns:t.rdns,icon:null},provider:p})})
-    }else{
-      const t=tag(eth)
-      list.push({info:{name:t.name,rdns:t.rdns,icon:null},provider:eth})
-    }
-    return list
-  }
-
-  function allWallets(){
-    if(discovered.size)return Array.from(discovered.values())
-    return legacyList()
-  }
-
-  function renderIdle(){
-    btn.classList.remove("wallet-connected")
-    btn.textContent="🔗 Connect Wallet"
-  }
-  function renderConnected(){
-    btn.classList.add("wallet-connected")
-    btn.textContent=hovering?"Disconnect":SHORT(activeAddress)
-  }
-  function render(){activeAddress?renderConnected():renderIdle()}
-
-  function disconnect(){
-    activeProvider=null;activeAddress=null;hovering=false
-    localStorage.removeItem(CONNECTED_KEY);localStorage.removeItem(RDNS_KEY)
-    render()
-  }
-
-  async function connectTo(entry){
-    try{
-      const accounts=await entry.provider.request({method:"eth_requestAccounts"})
-      if(accounts&&accounts.length){
-        activeProvider=entry.provider;activeAddress=accounts[0]
-        localStorage.setItem(CONNECTED_KEY,"1");localStorage.setItem(RDNS_KEY,entry.info.rdns)
-        entry.provider.on&&entry.provider.on("accountsChanged",accs=>{
-          if(accs.length){activeAddress=accs[0];render()}
-          else disconnect()
-        })
-        render()
-      }
-    }catch(e){console.warn("wallet connect rejected or failed",e)}
-    closeMenu()
-  }
-
-  function openMenu(){
-    const wallets=allWallets()
-    menu.innerHTML=""
-    if(!wallets.length){
-      const empty=document.createElement("div")
-      empty.className="wallet-menu-empty"
-      empty.textContent="No EVM wallet detected"
-      menu.appendChild(empty)
-      const link=document.createElement("a")
-      link.href="https://metamask.io/download";link.target="_blank"
-      link.className="wallet-menu-item"
-      link.textContent="Install MetaMask →"
-      menu.appendChild(link)
-    }else{
-      wallets.forEach(entry=>{
-        const item=document.createElement("button")
-        item.className="wallet-menu-item";item.type="button"
-        if(entry.info.icon){
-          const img=document.createElement("img")
-          img.src=entry.info.icon;img.alt=""
-          item.appendChild(img)
-        }
-        const label=document.createElement("span")
-        label.textContent=entry.info.name
-        item.appendChild(label)
-        item.addEventListener("click",()=>connectTo(entry))
-        menu.appendChild(item)
-      })
-    }
-    menu.classList.add("open")
-  }
-  function closeMenu(){menu.classList.remove("open")}
-
-  btn.addEventListener("click",()=>{
-    if(activeAddress){disconnect();return}
-    const wallets=allWallets()
-    if(wallets.length===1)connectTo(wallets[0])
-    else menu.classList.contains("open")?closeMenu():openMenu()
-  })
-  btn.addEventListener("mouseenter",()=>{if(activeAddress){hovering=true;render()}})
-  btn.addEventListener("mouseleave",()=>{if(activeAddress){hovering=false;render()}})
-  document.addEventListener("click",e=>{if(!wrap.contains(e.target))closeMenu()})
-
-  async function silentReconnect(){
-    const wasConnected=localStorage.getItem(CONNECTED_KEY)==="1"
-    const savedRdns=localStorage.getItem(RDNS_KEY)
-    if(!wasConnected||!savedRdns)return
-    await new Promise(r=>setTimeout(r,150))
-    const wallets=allWallets()
-    const match=wallets.find(w=>w.info.rdns===savedRdns)||wallets[0]
-    if(!match)return
-    try{
-      const accounts=await match.provider.request({method:"eth_accounts"})
-      if(accounts&&accounts.length){
-        activeProvider=match.provider;activeAddress=accounts[0]
-        match.provider.on&&match.provider.on("accountsChanged",accs=>{
-          if(accs.length){activeAddress=accs[0];render()}
-          else disconnect()
-        })
-        render()
-      }
-    }catch(e){/* ignore silent-reconnect failures */}
-  }
-  render()
-  silentReconnect()
-})();
 
 /* ── Scroll-linked hero parallax (real scroll-tied depth, not just fade-in) ── */
 /* U-LANDING-PARALLAX2: added .hero-glow background plane for a third depth
@@ -306,31 +131,13 @@ window.addEventListener("scroll",()=>{
     const progress=Math.min(1,Math.max(0,-rect.top/(rect.height||1)))
     if(heroGrid)heroGrid.style.transform=`translateY(${progress*60}px)`
     if(heroGlow)heroGlow.style.transform=`translateY(${progress*20}px)`
-    if(terminal)terminal.style.transform=`translateY(${progress*-30}px) scale(1.12)`
+    if(terminal)terminal.style.transform=`translateY(${progress*-30}px)`
     ticking=false
   }
   window.addEventListener("scroll",()=>{
     if(!ticking){requestAnimationFrame(applyParallax);ticking=true}
   },{passive:true})
   applyParallax()
-})();
-
-/* ── Magnetic button hover (cursor attraction on primary CTAs) ──
-   Bakes in the existing -2px hover lift since setting inline transform
-   here overrides the CSS :hover translateY rule. */
-(function(){
-  if(RM)return
-  document.querySelectorAll(".btn-fill").forEach(b=>{
-    b.addEventListener("mousemove",e=>{
-      const r=b.getBoundingClientRect()
-      const x=(e.clientX-r.left-r.width/2)*0.25
-      const y=(e.clientY-r.top-r.height/2)*0.35
-      b.style.transform=`translate(${x}px,${y-2}px)`
-    })
-    b.addEventListener("mouseleave",()=>{
-      b.style.transform="translate(0,0)"
-    })
-  })
 })();
 
 /* ── Phone menu ── */
@@ -348,58 +155,98 @@ window.addEventListener("scroll",()=>{
   window.addEventListener("resize",()=>{if(innerWidth>900)set(false)})
 })();
 
-/* ── The operator's real MOCK paper book (same source and maths as the public dashboard,
-   web/dboard/public/portfolio.html in the bot repo). Read-only, public anon key. ── */
+/* ── The operator's real MOCK paper books, one per venue (U-LANDING-BINGX1-20261211).
+   The trades table holds the archived Bybit book (to 8 Dec 2026), the Hyperliquid paper book and the
+   current BingX book; each is shown on its own, from a $10,000 start. Read-only, public anon key. ── */
 ;(function(){
-  const box=document.getElementById("book")
-  if(!box)return
+  if(!document.getElementById("bookPanel"))return
   const API="https://aauypnqsmyxzacchbiya.supabase.co/rest/v1/"
   const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdXlwbnFzbXl4emFjY2hiaXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Nzg2MDUsImV4cCI6MjA5MjU1NDYwNX0.H8RbnYbUb55jr0RnOVpca2wkYgv_jKs8NuUHjruqWls"
   const TG="7093901111",START=10000,PAGE=1000
   const $=id=>document.getElementById(id)
-  const state=$("bookState")
+  const state=$("bookState"),tabs=[...document.querySelectorAll(".book-tab")]
   const money=n=>(n<0?"-$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
+  const bal=n=>"$"+Math.round(n).toLocaleString("en-US")
+  const day=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""
+  const long=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—"
+  const BOOKS={
+    bingx:{label:"current BingX",note:(a,b)=>"The current book, priced from BingX. It started on "+a+", when the bot moved from Bybit to BingX."},
+    bybit:{label:"archived Bybit",note:(a,b)=>"Archived. Priced from Bybit from "+a+" until the bot left Bybit on "+b+"."},
+    hyperliquid:{label:"Hyperliquid",note:(a,b)=>"A separate paper book priced from Hyperliquid, run alongside the main one since "+a+"."}
+  }
+  let byVenue={}
   async function page(off,signal){
-    const r=await fetch(API+"trades?select=profit_abs,close_date,open_date,is_open&user_id=eq."+TG+"&order=id.asc&limit="+PAGE+"&offset="+off,
+    const r=await fetch(API+"trades?select=venue,profit_abs,close_date,open_date,is_open&user_id=eq."+TG+"&order=id.asc&limit="+PAGE+"&offset="+off,
       {headers:{apikey:KEY,Authorization:"Bearer "+KEY},signal})
     if(!r.ok)throw new Error("supabase "+r.status)
     return r.json()
   }
   function set(id,txt,cls){const el=$(id);el.textContent=txt;el.className="mr-val "+cls}
-  function drawCurve(c){
-    const svg=$("bkCurve"),lo=Math.min(...c),hi=Math.max(...c),span=(hi-lo)||1,n=(c.length-1)||1
-    const y=v=>(56-(v-lo)/span*52).toFixed(1)
-    const line="M"+c.map((v,i)=>(i/n*300).toFixed(1)+","+y(v)).join(" L")
-    const up=c[c.length-1]>=START
-    svg.innerHTML='<path d="M0,'+y(START)+' L300,'+y(START)+'" style="stroke:var(--text);stroke-opacity:0.4" stroke-dasharray="3 4" fill="none"/>'
-      +'<path d="'+line+'" style="stroke:'+(up?"var(--teal)":"#FF3B5C")+'" stroke-width="1.5" fill="none"/>'
-    svg.setAttribute("aria-label","Paper balance over "+(c.length-1).toLocaleString("en-US")+" closed trades, from $10,000 to $"+Math.round(c[c.length-1]).toLocaleString("en-US")+". The dashed line is the starting balance.")
+  function clear(){
+    ["bkTrades","bkWin","bkPnl","bkDd"].forEach(id=>set(id,"—","neu"))
+    ;["bkStart","bkLow","bkEnd","bkSummary"].forEach(id=>{$(id).textContent=""})
+    $("bkCurve").innerHTML="";$("bkLast").textContent="—"
   }
-  function render(rows){
+  function drawCurve(c,dates){
+    const svg=$("bkCurve"),lo=Math.min(...c),hi=Math.max(...c),span=(hi-lo)||1,n=(c.length-1)||1
+    const y=v=>(56-(v-lo)/span*52).toFixed(1),x=i=>(i/n*300).toFixed(1)
+    const line="M"+c.map((v,i)=>x(i)+","+y(v)).join(" L"),base=+y(START)
+    const low=c.indexOf(lo)
+    svg.innerHTML='<defs><clipPath id="bkAbove"><rect x="0" y="0" width="300" height="'+base+'"/></clipPath>'
+      +'<clipPath id="bkBelow"><rect x="0" y="'+base+'" width="300" height="'+(60-base)+'"/></clipPath></defs>'
+      +'<path d="M0,'+base+' L300,'+base+'" style="stroke:var(--text);stroke-opacity:0.4" stroke-dasharray="3 4" fill="none"/>'
+      +(lo<START?'<path d="M'+x(low)+',2 L'+x(low)+',58" style="stroke:var(--down);stroke-opacity:0.55" stroke-dasharray="2 3" fill="none"/>':"")
+      +'<path d="'+line+'" clip-path="url(#bkAbove)" style="stroke:var(--teal)" stroke-width="1.5" fill="none"/>'
+      +'<path d="'+line+'" clip-path="url(#bkBelow)" style="stroke:var(--down)" stroke-width="1.5" fill="none"/>'
+    $("bkStart").textContent=bal(START)+" · "+day(dates[0])
+    $("bkLow").textContent=lo<START?"low "+bal(lo)+" · "+day(dates[low]):""
+    $("bkEnd").textContent=bal(c[c.length-1])+" · "+day(dates[dates.length-1])
+    svg.setAttribute("aria-label","Paper balance over "+(c.length-1).toLocaleString("en-US")+" closed trades: from "+bal(START)+" to "+bal(c[c.length-1])
+      +(lo<START?", lowest "+bal(lo)+" on "+day(dates[low]):"")+". Red where the balance is below its $10,000 start.")
+  }
+  function show(venue){
+    tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.venue===venue)))
+    const rows=byVenue[venue]||[],book=BOOKS[venue]
     const closed=rows.filter(r=>!r.is_open).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)))
-    if(!closed.length){state.textContent="No closed paper trades yet.";return}
+    set("bkOpen",String(rows.length-closed.length),"neu")
+    const first=rows.map(r=>r.open_date).filter(Boolean).sort()[0]
+    clear()
+    if(!closed.length){
+      state.textContent="No closed trades in this book yet."
+      $("bkNote").textContent=book.note(long(first),"")+" Paper trading from a $10,000 start."
+      return
+    }
+    state.textContent=""
     const pnl=closed.map(r=>+r.profit_abs||0),net=pnl.reduce((a,b)=>a+b,0),wins=pnl.filter(p=>p>0).length
     let eq=START,peak=START,dd=0
     const curve=[START]
     pnl.forEach(p=>{eq+=p;curve.push(eq);if(eq>peak)peak=eq;dd=Math.max(dd,(peak-eq)/peak)})
+    const lastClose=closed[closed.length-1].close_date
+    const pct=net/START*100
     set("bkTrades",closed.length.toLocaleString("en-US"),"neu")
     set("bkWin",(wins/closed.length*100).toFixed(1)+"%","neu")
-    set("bkPnl",money(net)+" ("+(net>=0?"+":"")+(net/START*100).toFixed(2)+"%)",net>=0?"up":"dn")
+    set("bkPnl",money(net)+" ("+(net>=0?"+":"")+pct.toFixed(2)+"%)",net>=0?"up":"dn")
     set("bkDd",dd>0?"-"+(dd*100).toFixed(1)+"%":"0%",dd>0?"dn":"neu")
-    set("bkOpen",String(rows.length-closed.length),"neu")
-    const first=rows.map(r=>r.open_date).filter(Boolean).sort()[0]
-    if(first)$("bkSince").textContent=new Date(first).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})
-    drawCurve(curve)
-    state.textContent=""
+    $("bkLast").textContent=long(lastClose)
+    $("bkNote").textContent=book.note(long(first),long(lastClose))+" Paper trading from a $10,000 start."
+    const verdict=Math.abs(pct)<1?"about break-even ("+(pct>=0?"+":"")+pct.toFixed(2)+"%)":(pct>0?"up "+pct.toFixed(1)+"%":"down "+Math.abs(pct).toFixed(1)+"%")
+    $("bkSummary").textContent="The "+book.label+" book, after "+closed.length.toLocaleString("en-US")+" closed paper trade"+(closed.length===1?"":"s")+": "
+      +verdict+", with a worst drawdown of "+(dd*100).toFixed(1)+"%."+(closed.length<30?" Too few trades to judge yet.":"")
+    drawCurve(curve,[first,...closed.map(r=>r.close_date)])
   }
+  tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.venue)))
   ;(async()=>{
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000)
     try{
       const rows=[]
       for(let off=0;off<50000;off+=PAGE){const b=await page(off,ctl.signal);rows.push(...b);if(b.length<PAGE)break}
-      render(rows)
+      byVenue={}
+      rows.forEach(r=>{const v=BOOKS[r.venue]?r.venue:"bybit";(byVenue[v]=byVenue[v]||[]).push(r)})
+      tabs.forEach(t=>{t.hidden=!byVenue[t.dataset.venue]})
+      $("bkUpdated").textContent="updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
+      show(byVenue.bingx?"bingx":Object.keys(byVenue)[0]||"bingx")
     }catch(e){
-      state.textContent="Couldn’t load the paper book just now. The full book is one tap away below."
+      state.textContent="Couldn’t load the paper books just now. The full record is one tap away below."
     }finally{clearTimeout(timer)}
   })()
 })();

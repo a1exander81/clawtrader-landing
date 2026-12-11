@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Clawmimoto — Rules-based trading bot for Bybit, run from Telegram</title>
+<title>Clawmimoto — Rules-based trading bot for BingX, run from Telegram</title>
 <!-- U-LANDING-AUDIT1-20261211: audit fixes (honest copy, real MOCK book, phone menu, contrast, motion, a11y, FAQ as <details>) -->
-<meta name="description" content="A mechanical trading bot for Bybit USDT perpetuals, run from Telegram. Every setup has an entry, stop and target before you see it. The paper book is public, losses included."/>
+<meta name="description" content="A mechanical trading bot for BingX USDT perpetuals, run from Telegram. Every setup has an entry, stop and target before you see it. The paper book is public, losses included."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Clawmimoto"/>
 <meta property="og:title" content="Clawmimoto — Trade like a machine"/>
-<meta property="og:description" content="A rules-based trading bot for Bybit perpetuals, run from Telegram. Every paper trade is public, losses included."/>
+<meta property="og:description" content="A rules-based trading bot for BingX perpetuals, run from Telegram. Every paper trade is public, losses included."/>
 <meta property="og:url" content="https://clawtrader-landing.vercel.app/"/>
 <meta property="og:image" content="https://clawtrader-landing.vercel.app/assets/og-join.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Clawmimoto — Trade like a machine"/>
-<meta name="twitter:description" content="A rules-based trading bot for Bybit perpetuals, run from Telegram. Every paper trade is public, losses included."/>
+<meta name="twitter:description" content="A rules-based trading bot for BingX perpetuals, run from Telegram. Every paper trade is public, losses included."/>
 <meta name="twitter:image" content="https://clawtrader-landing.vercel.app/assets/og-join.jpg"/>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#03050D;--surface:#080E1C;--surface2:#0D1526;--border:rgba(255,255,255,0.07);--claw:#FF5500;--claw2:#FF8040;--teal:#00D4AA;--white:#EEF2FF;--muted:#6F7F9C;--text:#7B8FAD;--mono:"JetBrains Mono",monospace;--tr:0.3s ease}
-[data-theme="light"]{--bg:#F2F4FF;--surface:#FFFFFF;--surface2:#ECEEFF;--border:rgba(0,0,0,0.07);--white:#0D1224;--muted:#5F6B82;--text:#5A6A85;--teal:#00735D}
+:root{--bg:#03050D;--surface:#080E1C;--surface2:#0D1526;--border:rgba(255,255,255,0.07);--claw:#FF5500;--claw2:#FF8040;--teal:#00D4AA;--white:#EEF2FF;--muted:#6F7F9C;--text:#7B8FAD;--on-claw:#03050D;--down:#FF3B5C;--claw-ink:var(--claw);--mono:"JetBrains Mono",monospace;--tr:0.3s ease}
+[data-theme="light"]{--bg:#F2F4FF;--surface:#FFFFFF;--surface2:#ECEEFF;--border:rgba(0,0,0,0.07);--white:#0D1224;--muted:#5F6B82;--text:#5A6A85;--teal:#00735D;--down:#C8102E;--claw-ink:#B83F00}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden;transition:background var(--tr),color var(--tr)}
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--claw);border-radius:2px}
 ::selection{background:rgba(255,85,0,0.35);color:var(--white)}
 :focus-visible{outline:2px solid var(--claw2);outline-offset:3px;border-radius:4px}
-[data-theme="light"] :focus-visible{outline-color:#B83F00}
+[data-theme="light"] :focus-visible{outline-color:var(--claw-ink)}
 nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.5rem;background:rgba(3,5,13,0.82);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:all var(--tr)}
 [data-theme="light"] nav{background:rgba(242,244,255,0.9)}
 .nav-logo{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:0.08em;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
@@ -46,19 +46,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .menu-btn{display:none;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--white);width:40px;height:40px;border-radius:8px;align-items:center;justify-content:center;cursor:pointer}
 .menu-btn svg{width:18px;height:18px}
 .nb-short{display:none}
-.nav-btn{background:var(--claw);color:#03050D;padding:0.5rem 1.25rem;border-radius:6px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:all 0.2s}
+.nav-btn{background:var(--claw);color:var(--on-claw);padding:0.5rem 1.25rem;border-radius:6px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:all 0.2s}
 .nav-btn:hover{background:var(--claw2);transform:translateY(-1px)}
-.wallet-btn{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);color:var(--teal)}
-.wallet-btn:hover{background:rgba(0,212,170,0.18);transform:translateY(-1px)}
-.wallet-btn.wallet-connected{background:rgba(0,212,170,0.15);border-color:var(--teal);font-family:var(--mono);font-size:0.78rem}
-.wallet-wrap{position:relative}
-.wallet-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:200px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.4rem;display:none;flex-direction:column;gap:2px;box-shadow:0 16px 40px rgba(0,0,0,0.4);z-index:300}
-.wallet-menu.open{display:flex}
-.wallet-menu-item{display:flex;align-items:center;gap:10px;padding:0.6rem 0.75rem;border-radius:7px;background:none;border:none;color:var(--white);font-family:"DM Sans",sans-serif;font-size:0.85rem;cursor:pointer;text-align:left;width:100%;transition:background 0.15s;text-decoration:none}
-.wallet-menu-item:hover{background:rgba(255,255,255,0.06)}
-.wallet-menu-item img{width:20px;height:20px;border-radius:5px;flex-shrink:0}
-.wallet-menu-empty{padding:0.75rem;font-size:0.78rem;color:var(--muted);text-align:center}
-.wallet-btn.wallet-connected:hover{background:rgba(255,59,92,0.15)!important;border-color:#FF3B5C!important;color:#FF3B5C!important}
 #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 2.5rem 4rem;position:relative;overflow:hidden;gap:4rem}
 #wormhole-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
 .hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,85,0,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,85,0,0.02) 1px,transparent 1px);background-size:80px 80px}
@@ -72,10 +61,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .hero-h1 .dim{color:rgba(238,242,255,0.42)}
 [data-theme="light"] .hero-h1 .dim{color:rgba(13,18,36,0.5)}
 .hero-h1 .hot{background:linear-gradient(135deg,var(--claw),var(--claw2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-[data-theme="light"] .hero-h1 .hot{background:none;-webkit-text-fill-color:#B83F00;color:#B83F00}
+[data-theme="light"] .hero-h1 .hot{background:none;-webkit-text-fill-color:var(--claw-ink);color:var(--claw-ink)}
 .hero-desc{font-size:1rem;color:var(--text);line-height:1.8;font-weight:300;max-width:460px;margin-bottom:2.5rem;animation:fadeUp 0.5s ease 0.2s both}
 .hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;animation:fadeUp 0.5s ease 0.3s both;margin-bottom:3rem}
-.btn-fill{background:linear-gradient(135deg,var(--claw),var(--claw2));color:#03050D;padding:0.85rem 1.8rem;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;border:none;cursor:pointer;font-family:"DM Sans",sans-serif;position:relative;overflow:hidden}
+.btn-fill{background:linear-gradient(135deg,var(--claw),var(--claw2));color:var(--on-claw);padding:0.85rem 1.8rem;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;border:none;cursor:pointer;font-family:"DM Sans",sans-serif;position:relative;overflow:hidden}
 .btn-fill::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0.12);transform:translateX(-100%);transition:transform 0.3s}
 .btn-fill:hover::after{transform:translateX(0)}.btn-fill:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,85,0,0.3)}
 .btn-ghost{background:rgba(255,255,255,0.04);color:var(--white);border:1px solid rgba(255,255,255,0.1);padding:0.85rem 1.8rem;border-radius:8px;font-weight:500;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;backdrop-filter:blur(8px)}
@@ -87,28 +76,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .terminal{background:rgba(8,14,28,0.92);border:1px solid rgba(255,85,0,0.15);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.6);backdrop-filter:blur(20px);animation:fadeUp 0.6s ease 0.5s both;position:relative}
 [data-theme="light"] .terminal{background:rgba(255,255,255,0.94)}
 .terminal::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--claw),transparent)}
-.terminal-bar{display:flex;align-items:center;gap:8px;padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border)}
-.tbar-dot{width:10px;height:10px;border-radius:50%}
-.tbar-dot.r{background:#FF5F57}.tbar-dot.y{background:#FFBD2E}.tbar-dot.g{background:#28C840}
-.tbar-title{margin:0 auto;font-family:var(--mono);font-size:0.7rem;color:var(--muted)}
-.terminal-body{padding:1.25rem}
-.t-line{font-family:var(--mono);font-size:0.78rem;margin-bottom:0.5rem;line-height:1.5}
-.t-prompt{color:var(--claw)}.t-cmd{color:var(--white)}.t-out{color:var(--teal)}.t-muted{color:var(--muted)}.t-warn{color:#F59E0B}
-[data-theme="light"] .t-cmd{color:#0D1224}
-.scan-card{background:rgba(255,85,0,0.05);border:1px solid rgba(255,85,0,0.12);border-radius:10px;padding:1rem;margin:0.75rem 0}
-.scan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem}
-.scan-pair{font-family:var(--mono);font-weight:700;font-size:0.82rem;color:var(--white)}
-[data-theme="light"] .scan-pair{color:#0D1224}
-.scan-score{background:rgba(0,212,170,0.12);color:var(--teal);padding:2px 7px;border-radius:4px;font-family:var(--mono);font-size:0.68rem;font-weight:700}
-.scan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:0.7rem}
-.sg-lbl{color:var(--muted)}.sg-val{color:var(--white);font-family:var(--mono);font-weight:700}
-[data-theme="light"] .sg-val{color:#0D1224}
-.sg-val.up{color:var(--teal)!important}.sg-val.dn{color:#FF3B5C!important}
-.scan-btns{display:flex;gap:6px;margin-top:0.75rem}
-.sb{flex:1;padding:0.5rem;border-radius:6px;border:none;font-size:0.75rem;font-family:"DM Sans",sans-serif;font-weight:600;cursor:pointer}
-.sb.ex{background:linear-gradient(135deg,var(--claw),var(--claw2));color:#03050D}
-.sb.sk{background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--border)}
-.cursor-blink{display:inline-block;width:6px;height:12px;background:var(--claw);animation:blink 1s infinite;vertical-align:middle}
 .glass-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);box-shadow:0 4px 24px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.05);transition:transform 0.35s ease,box-shadow 0.35s ease,border-color 0.3s;transform-style:preserve-3d;cursor:default}
 .glass-card:hover{border-color:rgba(255,85,0,0.25)!important;box-shadow:0 20px 50px rgba(255,85,0,0.1),inset 0 1px 0 rgba(255,255,255,0.1)!important}
 [data-theme="light"] .glass-card{background:rgba(255,255,255,0.65)!important;border-color:rgba(0,0,0,0.07)!important;box-shadow:0 4px 24px rgba(0,0,0,0.06)!important}
@@ -145,21 +112,21 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .sm-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
 #features{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
 #features::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 40%,rgba(255,85,0,0.04) 0%,transparent 60%);pointer-events:none}
-.feat-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3.5rem}
-.feat-list{display:flex;flex-direction:column;gap:1.75rem}
+.feat-layout{margin-top:3.5rem}
+.feat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
 .feat-item{display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem;border-radius:14px}
 .feat-icon-wrap{width:42px;height:42px;flex-shrink:0;background:linear-gradient(135deg,rgba(255,85,0,0.15),rgba(255,128,64,0.05));border:1px solid rgba(255,85,0,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
 .feat-item h3{font-size:0.95rem;font-weight:600;margin-bottom:0.3rem}
 .feat-item p{color:var(--text);font-size:0.82rem;line-height:1.6;font-weight:300}
 .feat-visual{border-radius:18px;overflow:hidden;position:relative}
 .feat-visual::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--claw),transparent)}
-.fv-header{padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.fv-header{padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.75rem;color:var(--text);display:flex;align-items:center;gap:8px}
 .fv-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
 .fv-body{padding:1.5rem}
 .metric-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.82rem}
 [data-theme="light"] .metric-row{border-bottom-color:rgba(0,0,0,0.05)}
 .mr-label{color:var(--text)}.mr-val{font-family:var(--mono);font-weight:700}
-.mr-val.up{color:var(--teal)}.mr-val.dn{color:#FF3B5C}.mr-val.neu{color:var(--white)}
+.mr-val.up{color:var(--teal)}.mr-val.dn{color:var(--down)}.mr-val.neu{color:var(--white)}
 [data-theme="light"] .mr-val.neu{color:#0D1224}
 .mini-chart{margin-top:1rem;height:60px}.mini-chart svg{width:100%;height:100%}
 .mini-chart svg path{vector-effect:non-scaling-stroke}
@@ -168,7 +135,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .fv-note{font-size:0.8rem;color:var(--text);line-height:1.6;margin-top:1rem}
 .fv-link{display:inline-block;margin-top:0.75rem;color:var(--claw2);font-weight:600;font-size:0.9rem;text-decoration:none;border-bottom:1px solid rgba(255,128,64,0.4);padding-bottom:2px}
 .fv-link:hover{color:var(--white);border-color:var(--white)}
-[data-theme="light"] .fv-link{color:#B83F00;border-color:rgba(184,63,0,0.4)}
+[data-theme="light"] .fv-link{color:var(--claw-ink);border-color:rgba(184,63,0,0.4)}
 .faq-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:0.75rem;max-width:780px}
 .faq{border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,0.02);transition:border-color 0.2s}
 [data-theme="light"] .faq{background:var(--surface)}
@@ -177,10 +144,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .faq summary::-webkit-details-marker{display:none}
 .faq summary h3{font-size:1rem;font-weight:600;color:var(--white);line-height:1.4;transition:color 0.2s}
 .faq summary:hover h3{color:var(--claw2)}
-[data-theme="light"] .faq summary:hover h3{color:#B83F00}
+[data-theme="light"] .faq summary:hover h3{color:var(--claw-ink)}
 .faq summary::after{content:"+";font-family:var(--mono);font-size:1.25rem;line-height:1;color:var(--claw2);flex-shrink:0}
 .faq[open] summary::after{content:"\2013"}
-[data-theme="light"] .faq summary::after{color:#B83F00}
+[data-theme="light"] .faq summary::after{color:var(--claw-ink)}
 .faq p a{color:var(--claw2)}
 .faq p{padding:0 1.25rem 1.25rem;color:var(--text);font-size:0.95rem;line-height:1.7;max-width:68ch}
 #findus{padding:7rem 2.5rem;position:relative;overflow:hidden}
@@ -195,25 +162,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .social-card h3{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:0.05em}
 .social-card p{color:var(--text);font-size:0.85rem;line-height:1.65;font-weight:300;max-width:220px}
 .social-tag{font-family:var(--mono);font-size:0.7rem;color:var(--claw);background:rgba(255,85,0,0.08);border:1px solid rgba(255,85,0,0.2);padding:0.25rem 0.75rem;border-radius:100px;letter-spacing:0.05em}
-.coming-tag{font-family:var(--mono);font-size:0.72rem;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:100px;letter-spacing:0.08em}
-.ticker-section{border-top:1px solid var(--border)}
-.ticker-label{font-family:var(--mono);font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.2em;padding:0.75rem 2rem 0.3rem}
-.ticker-wrap{width:100%;overflow:hidden;padding:0.7rem 0;position:relative}
-.ticker-wrap::before,.ticker-wrap::after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
-.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
-.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
-.ticker-track{display:flex;align-items:center;animation:tickerFwd 45s linear infinite;width:max-content}
-.ticker-rev{animation:tickerRev 32s linear infinite}
-.ticker-track:hover,.ticker-rev:hover,.ticker-wrap:focus-within .ticker-track{animation-play-state:paused}
-@keyframes tickerFwd{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes tickerRev{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
-.t-item{display:flex;align-items:center;justify-content:center;padding:0 2.25rem;border-right:1px solid rgba(255,255,255,0.04);flex-shrink:0}
-.t-logo{height:26px;width:auto;object-fit:contain;filter:grayscale(1) brightness(0.5);transition:all 0.3s;display:block}
-.t-item:hover .t-logo{filter:grayscale(0) brightness(1.1);transform:scale(1.3)}
-.t-social{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.03);transition:all 0.3s}
-.t-item:hover .t-social{border-color:var(--claw);background:rgba(255,85,0,0.1);transform:scale(1.2)}
-.t-social svg{width:16px;height:16px;fill:rgba(255,255,255,0.45);transition:fill 0.3s}
-.t-item:hover .t-social svg{fill:white}
+.coming-tag{font-family:var(--mono);font-size:0.72rem;color:var(--text);background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:100px;letter-spacing:0.08em}
 #cta{text-align:center;padding:8rem 2.5rem;position:relative;overflow:hidden}
 #cta::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(255,85,0,0.07) 0%,transparent 65%);pointer-events:none}
 .cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
@@ -221,6 +170,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .cta-h{font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,7vw,5.5rem);line-height:1;letter-spacing:0.02em;margin-bottom:1.25rem}
 .cta-acc{color:var(--claw)}
 .cta-sub{color:var(--text);font-size:1rem;line-height:1.75;font-weight:300;margin-bottom:2.5rem}
+/* U-LANDING-POLISH1-20261211: even line breaks */
+.hero-h1,.section-h,.cta-h,.faq summary h3,.how-item h3,.feat-item h3{text-wrap:balance}
+.hero-desc,.section-sub,.cta-sub,.faq p,.fv-note,.how-item p,.sess-card p,.feat-item p,.social-card p{text-wrap:pretty}
 .cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 footer{padding:2.5rem 2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
 .footer-logo{font-family:"Bebas Neue",sans-serif;font-size:1.25rem;letter-spacing:0.08em;color:var(--white)}
@@ -246,31 +198,65 @@ html,body{max-width:100%;overflow-x:hidden}
   .nav-links a::after{display:none}
   .section{padding:4.5rem 1.25rem}#findus{padding:4.5rem 1.25rem}
   .how-grid,.sessions-wrap,.social-cards{grid-template-columns:1fr;gap:1.25rem}
-  .feat-layout{grid-template-columns:1fr;gap:2rem}
+  .feat-list{grid-template-columns:1fr}
+  .book-layout{grid-template-columns:1fr;gap:2rem}
+  .join-note{margin:-1.75rem 0 2.25rem}
   footer{flex-direction:column;text-align:center;padding:2rem 1.25rem}
   .footer-links{flex-wrap:wrap;justify-content:center;gap:1rem}
 }
 @media(max-width:600px){
-  .wallet-wrap{display:none}
   .nav-logo{font-size:1.3rem;gap:6px}
   .nav-right{gap:0.5rem}
   .nav-btn{padding:0.55rem 0.9rem}
   .nb-full{display:none}.nb-short{display:inline}
-  .hero-numbers{gap:1.75rem}
+  .hero-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;width:100%}
+  .hero-num-lbl{letter-spacing:0.06em}
 }
 /* light theme: ink variants that pass AA on the light surfaces */
-[data-theme="light"] .section-tag,[data-theme="light"] .cta-tag,[data-theme="light"] .social-tag,[data-theme="light"] .nav-logo .acc,[data-theme="light"] .footer-logo span,[data-theme="light"] .hero-num-val em,[data-theme="light"] .t-prompt,[data-theme="light"] .hero-chip,[data-theme="light"] .cta-acc{color:#B83F00}
-[data-theme="light"] .mr-val.dn,[data-theme="light"] .sg-val.dn{color:#C8102E!important}
-[data-theme="light"] .t-warn{color:#B45309}
-[data-theme="light"] .t-social svg{fill:rgba(13,18,36,0.6)}
+[data-theme="light"] .section-tag,[data-theme="light"] .cta-tag,[data-theme="light"] .social-tag,[data-theme="light"] .nav-logo .acc,[data-theme="light"] .footer-logo span,[data-theme="light"] .hero-num-val em,[data-theme="light"] .t-prompt,[data-theme="light"] .hero-chip,[data-theme="light"] .cta-acc{color:var(--claw-ink)}
 /* reduced motion: content shows in place, nothing loops */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal,.js .reveal.vis{opacity:1;transform:none;transition:none}
   .hero-chip,.hero-h1,.hero-desc,.hero-actions,.hero-numbers,.terminal,.cursor-blink{animation:none}
-  .ticker-track,.ticker-rev{animation:none}
   .glass-card,.btn-fill,.btn-ghost,.nav-btn,.social-logo-wrap,.t-social{transition:none}
 }
+/* U-LANDING-CRIT1-20261211: Telegram card, paper-book section, join and risk notes */
+.tg-card{max-width:440px;margin-left:auto}
+.tg-head{display:flex;align-items:center;gap:0.75rem;padding:0.9rem 1.15rem;border-bottom:1px solid var(--border)}
+.tg-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,85,0,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.tg-name{font-weight:600;font-size:0.92rem;color:var(--white)}
+.tg-sub{font-family:var(--mono);font-size:0.72rem;color:var(--text)}
+.tg-body{padding:1.1rem 1.25rem 0.5rem;font-size:0.9rem;line-height:1.6;color:var(--white)}
+.tg-title{font-size:0.95rem;margin-bottom:0.75rem}
+.tg-rows{display:grid;gap:0.3rem;margin-bottom:0.85rem}
+.tg-rows div{display:grid;grid-template-columns:5.25rem 1fr;gap:0.5rem;align-items:baseline}
+.tg-rows dt{color:var(--text);font-size:0.85rem}
+.tg-rows dd{font-variant-numeric:tabular-nums;font-size:0.88rem;color:var(--white)}
+.tg-rows dd span{color:var(--text);font-size:0.8rem}
+.tg-rows dd.up{color:var(--teal)}.tg-rows dd.dn{color:var(--down)}
+.tg-why{color:var(--text);font-size:0.85rem;margin-bottom:0.75rem}.tg-why b{color:var(--white);font-weight:600}
+.tg-nfa{color:var(--text);font-size:0.78rem;line-height:1.5;padding-top:0.75rem;border-top:1px solid var(--border)}
+.tg-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0.75rem 1.25rem 1.15rem}
+.tg-btns span{text-align:center;padding:0.55rem;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border);font-size:0.8rem;font-weight:600;color:var(--white)}
+.join-note{font-size:0.88rem;color:var(--text);margin:-1.75rem 0 2.75rem}
+.cta-note{margin:1rem 0 0}
+.book-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:center}
+.book-summary{font-size:1.15rem;font-weight:500;color:var(--white);line-height:1.55;margin-top:1.5rem;max-width:34ch;text-wrap:balance}
+.book-summary:empty{display:none}
+.risk-line{font-size:0.88rem;color:var(--text);line-height:1.7;margin-top:1.25rem;max-width:52ch;text-wrap:pretty}
+.cta-inner .risk-line{margin:1.5rem auto 0}
+.fv-upd{margin-left:auto}
+.curve-axis{display:flex;justify-content:space-between;gap:0.5rem;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:0.72rem;color:var(--text);margin-top:0.4rem}
+#bkLow{color:var(--down)}
+.mr-val{font-variant-numeric:tabular-nums}
+/* U-LANDING-BINGX1-20261211: one paper book per venue */
+.book-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0.85rem 1rem 0}
+.book-tab{font:inherit;font-size:0.82rem;font-weight:600;min-height:44px;padding:0 0.9rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.book-tab span{font-weight:400}
+.book-tab:not([aria-pressed="true"]):hover{color:var(--white);border-color:var(--text)}
+.book-tab[aria-pressed="true"]{background:var(--claw);border-color:var(--claw);color:var(--on-claw)}
+.book-tab[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -283,14 +269,10 @@ html,body{max-width:100%;overflow-x:hidden}
     <li><a href="#features">Features</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#findus">Find Us</a></li>
-    <li><a href="/dashboard.html">Dashboard</a></li>
+    <li><a href="#book">Paper book</a></li>
   </ul>
   <div class="nav-right">
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">🌙</button>
-    <div class="wallet-wrap">
-      <button class="nav-btn wallet-btn" id="walletBtn" type="button">🔗 Connect Wallet</button>
-      <div class="wallet-menu" id="walletMenu"></div>
-    </div>
     <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="nav-btn">📡 <span class="nb-full">Join Channel →</span><span class="nb-short">Join</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -302,41 +284,62 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="hero-left">
-    <div class="hero-chip"><div class="chip-dot"></div>@Clawmimoto · Bybit USDT perpetuals</div>
+    <div class="hero-chip"><div class="chip-dot"></div>@Clawmimoto · BingX USDT perpetuals</div>
     <h1 class="hero-h1"><span class="dim">TRADE</span><br><span class="hot">LIKE A</span><br><span class="dim">MACHINE</span></h1>
-    <p class="hero-desc">A rules-based trading bot for Bybit perpetual futures, run from Telegram. Every setup has an entry, stop, target and reward-to-risk before you see it. Every paper trade is published, losses included. Your capital. Your keys.</p>
+    <p class="hero-desc">A rules-based trading bot for BingX perpetual futures, run from Telegram. Every setup has an entry, stop, target and reward-to-risk before you see it. Every paper trade is published, losses included. Funds never leave your BingX account. Your capital. Your keys.</p>
     <div class="hero-actions">
       <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill">📡 Join Channel</a>
+      <a href="#book" class="btn-ghost">See the paper book</a>
     </div>
+    <p class="join-note">Access is by invitation: ask in the channel.</p>
     <div class="hero-numbers">
       <div><div class="hero-num-val">3<em>x</em></div><div class="hero-num-lbl">Daily Sessions</div></div>
       <div><div class="hero-num-val">0</div><div class="hero-num-lbl">LLMs in the scan</div></div>
-      <div><div class="hero-num-val">100<em>%</em></div><div class="hero-num-lbl">Self-Custody</div></div>
+      <div><div class="hero-num-val">0</div><div class="hero-num-lbl">Withdrawal permissions</div></div>
     </div>
   </div>
   <div class="hero-right">
-    <div class="terminal">
-      <div class="terminal-bar"><div class="tbar-dot r"></div><div class="tbar-dot y"></div><div class="tbar-dot g"></div><div class="tbar-title">example card · scan engine</div></div>
-      <div class="terminal-body">
-        <div class="t-line"><span class="t-prompt">❯ </span><span class="t-cmd">clawmimoto scan --session london</span></div>
-        <div class="t-line t-muted">// fetching bybit top movers...</div>
-        <div class="t-line t-muted">// filter: vol >$50M · move 2-15% · no memes</div>
-        <div class="t-line t-out">// 6 candidates → running SMC checks...</div>
-        <div class="scan-card">
-          <div class="scan-head"><div class="scan-pair">BTC/USDT · LONG ↑</div><div class="scan-score">✅ VALID</div></div>
-          <div class="scan-grid">
-            <div><div class="sg-lbl">Entry</div><div class="sg-val">$75,420</div></div>
-            <div><div class="sg-lbl">SL</div><div class="sg-val dn">$75,117</div></div>
-            <div><div class="sg-lbl">TP</div><div class="sg-val up">$76,533</div></div>
-            <div><div class="sg-lbl">Leverage</div><div class="sg-val">28x</div></div>
-            <div><div class="sg-lbl">RRR</div><div class="sg-val up">3.2:1</div></div>
-            <div><div class="sg-lbl">Liquid</div><div class="sg-val up">$62M</div></div>
-          </div>
-          <div class="scan-btns"><button class="sb ex">✅ Execute</button><button class="sb sk">⏭ Skip</button></div>
-        </div>
-        <div class="t-line t-warn">// L1 bias ✓ · L2 1H agree ✓ · L3 5m pending</div>
-        <div class="t-line t-muted">// volume: 1.8x · waiting for 2x...</div>
-        <div class="t-line"><span class="t-prompt">❯ </span><span class="cursor-blink"></span></div>
+    <div class="terminal tg-card" role="img" aria-label="Example Telegram trade card: BTCUSDT long, buy 75,420, stop 74,900, target 76,720, reward 2.5 times the risk">
+      <div class="tg-head"><span class="tg-avatar" aria-hidden="true">🦞</span><div><div class="tg-name">Clawmimoto bot</div><div class="tg-sub">example card · MOCK</div></div></div>
+      <div class="tg-body" aria-hidden="true">
+        <p class="tg-title">🔼 <b>BTCUSDT</b> · LONG · ✅ Ready</p>
+        <dl class="tg-rows">
+          <div><dt>Buy now</dt><dd>75,420 <span>(EXECUTE fills at market)</span></dd></div>
+          <div><dt>Stop</dt><dd class="dn">74,900 <span>(−0.7%)</span></dd></div>
+          <div><dt>Target</dt><dd class="up">76,720 <span>(+1.7%)</span></dd></div>
+          <div><dt>Reward</dt><dd>2.5× the risk</dd></div>
+          <div><dt>Risk</dt><dd>≈ $6.89 if the stop hits <span>($100 margin × 10x)</span></dd></div>
+        </dl>
+        <p class="tg-why"><b>Why:</b> 4h trend up, 1h agrees, 5m confirmed; stop beyond the last swing low, target at the next swing high.</p>
+        <p class="tg-nfa">⚠️ Not financial advice. The bot finds setups that match its rules; it does not predict the outcome. Every trade can lose. The decision and the risk are yours.</p>
+      </div>
+      <div class="tg-btns" aria-hidden="true"><span>✅ EXECUTE</span><span>⏭ SKIP</span></div>
+    </div>
+  </div>
+</section>
+<section id="book" class="section">
+  <div class="section-inner book-layout">
+    <div class="book-copy">
+      <h2 class="section-h reveal">THE PAPER BOOK.<br>LOSSES INCLUDED.</h2>
+      <p class="section-sub reveal">Every paper trade the operator's bot has made, read live from the database it writes to. Nothing is picked out or left out. The bot moved from Bybit to BingX on 8 December 2026, so each book is shown on its own.</p>
+      <p class="book-summary reveal" id="bkSummary" aria-live="polite"></p>
+      <p class="risk-line reveal">Leveraged futures can lose money fast, and a position that reaches its liquidation price loses its whole margin. These are paper results, not real-money results. Not financial advice.</p>
+    </div>
+    <div class="feat-visual glass-card reveal" id="bookPanel">
+      <div class="fv-header"><div class="fv-dot"></div><span>MOCK · the operator's paper books</span><span class="fv-upd" id="bkUpdated"></span></div>
+      <div class="book-tabs" role="group" aria-label="Choose a paper book"><button type="button" class="book-tab" data-venue="bingx" aria-pressed="true">BingX <span>· now</span></button><button type="button" class="book-tab" data-venue="bybit" aria-pressed="false">Bybit <span>· archive</span></button><button type="button" class="book-tab" data-venue="hyperliquid" aria-pressed="false">Hyperliquid</button></div>
+      <div class="fv-body">
+        <p class="fv-state" id="bookState" role="status">Loading the paper book…</p>
+        <div class="metric-row"><span class="mr-label">Closed trades</span><span class="mr-val neu" id="bkTrades">—</span></div>
+        <div class="metric-row"><span class="mr-label">Win rate</span><span class="mr-val neu" id="bkWin">—</span></div>
+        <div class="metric-row"><span class="mr-label">Net P&amp;L, closed trades, after fees</span><span class="mr-val neu" id="bkPnl">—</span></div>
+        <div class="metric-row"><span class="mr-label">Largest drawdown</span><span class="mr-val neu" id="bkDd">—</span></div>
+        <div class="metric-row"><span class="mr-label">Open positions</span><span class="mr-val neu" id="bkOpen">—</span></div>
+        <div class="mini-chart"><svg id="bkCurve" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Paper balance over time"></svg></div>
+        <div class="curve-axis"><span id="bkStart"></span><span id="bkLow"></span><span id="bkEnd"></span></div>
+        <p class="fv-note"><span id="bkNote">Paper trading from a $10,000 start.</span> Not real money. Fees and losses included. Last closed trade: <span id="bkLast">—</span>.</p>
+        <a class="fv-link" href="https://clawmimoto-backtests.vercel.app/?gate=anyone&amp;tg=7093901111&amp;x=tg7093901111&amp;pid=CM-7093901111-tg7093901111-edc0a79a" target="_blank" rel="noopener">See every trade →</a>
+        <noscript><p class="fv-note">Turn on JavaScript to load the figures, or open the full book with the link above.</p></noscript>
       </div>
     </div>
   </div>
@@ -347,9 +350,9 @@ html,body{max-width:100%;overflow-x:hidden}
     <h2 class="section-h reveal">THREE SESSIONS.<br>ONE DECISION.</h2>
     <p class="section-sub reveal">Pre-London, London, New York. Before each session the bot scans the market, checks three SMC layers and sends you a card. Tap EXECUTE or SKIP, or let SUTAMM take qualifying setups for you.</p>
     <div class="how-grid">
-      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">01</div><div class="how-icon">🔗</div><h3>Connect Bybit</h3><p>API key with read and trade permissions only. Withdrawals remain locked. Setup takes under two minutes.</p></div>
+      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">01</div><div class="how-icon">🔗</div><h3>Connect BingX</h3><p>Once you're invited, create a BingX API key with read and trade permissions only and withdrawals switched off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></div>
       <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">02</div><div class="how-icon">⚙️</div><h3>Set Risk Profile</h3><p>Choose DEFAULT mode (fixed leverage and margin) or DYNAMIC mode, where the bot sizes each position from the setup's confidence and reward-to-risk.</p></div>
-      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">03</div><div class="how-icon">🤖</div><h3>Bot Scans</h3><p>Before each session the bot fetches live Bybit data, runs a three-layer SMC check (4H bias, 1H agreement, 5M confirmation) and sends only the setups that pass every layer.</p></div>
+      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">03</div><div class="how-icon">🤖</div><h3>Bot Scans</h3><p>Before each session the bot fetches live BingX data, runs a three-layer SMC check (4H bias, 1H agreement, 5M confirmation) and sends only the setups that pass every layer.</p></div>
       <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">04</div><div class="how-icon">✅</div><h3>Approve or Walk</h3><p>One tap in Telegram. Stop and target go in with the order. No answer in ten minutes and the card is skipped for you.</p></div>
       <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">05</div><div class="how-icon">🛡️</div><h3>Trade Managed</h3><p>Stop and target are placed on entry. The position is tracked live in Telegram. Close it yourself or let it run to its stop or target.</p></div>
     </div>
@@ -374,24 +377,9 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="feat-layout">
       <div class="feat-list">
         <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🎯</div><div><h3>SUTAMM Autonomous Mode</h3><p>Skip the tap. With SUTAMM on, setups that clear every gate execute without a confirmation window.</p></div></div>
-        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🔍</div><div><h3>Dynamic Scanner</h3><p>Fetches the most active pairs from Bybit. Drop a link (TradingView, an X post, an exchange URL) and the bot finds the pair and returns a scored setup.</p></div></div>
+        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🔍</div><div><h3>Dynamic Scanner</h3><p>Fetches the most active pairs from BingX. Drop a link (TradingView, an X post, an exchange URL) and the bot finds the pair and returns a scored setup.</p></div></div>
         <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛡️</div><div><h3>Trade Management</h3><p>Stop and target are set on entry and the position is tracked live in Telegram. Close it yourself at any time.</p></div></div>
         <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛑</div><div><h3>Kill Rule</h3><p>Each automated strategy is judged on its own closed trades. Once one has 30 or more and is losing money after fees with 95% confidence, it stops opening trades and tells you.</p></div></div>
-      </div>
-      <div class="feat-visual glass-card reveal" id="book">
-        <div class="fv-header"><div class="fv-dot"></div>MOCK · paper book · read live from the database</div>
-        <div class="fv-body">
-          <p class="fv-state" id="bookState" role="status">Loading the paper book…</p>
-          <div class="metric-row"><span class="mr-label">Closed trades</span><span class="mr-val neu" id="bkTrades">—</span></div>
-          <div class="metric-row"><span class="mr-label">Win rate</span><span class="mr-val neu" id="bkWin">—</span></div>
-          <div class="metric-row"><span class="mr-label">Net P&amp;L, closed trades, after fees</span><span class="mr-val neu" id="bkPnl">—</span></div>
-          <div class="metric-row"><span class="mr-label">Largest drawdown</span><span class="mr-val neu" id="bkDd">—</span></div>
-          <div class="metric-row"><span class="mr-label">Open positions</span><span class="mr-val neu" id="bkOpen">—</span></div>
-          <div class="mini-chart"><svg id="bkCurve" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Paper balance over time"></svg></div>
-          <p class="fv-note">Paper trading on a $10,000 MOCK account since <span id="bkSince">April 2026</span>. Not real money. Fees and losses included.</p>
-          <a class="fv-link" href="https://clawmimoto-backtests.vercel.app/?gate=anyone&amp;tg=7093901111&amp;x=tg7093901111&amp;pid=CM-7093901111-tg7093901111-edc0a79a" target="_blank" rel="noopener">See every trade →</a>
-          <noscript><p class="fv-note">Turn on JavaScript to load the figures, or open the full book with the link above.</p></noscript>
-        </div>
       </div>
     </div>
   </div>
@@ -402,11 +390,11 @@ html,body{max-width:100%;overflow-x:hidden}
     <h2 class="section-h">GOT<br>QUESTIONS?</h2>
     <div class="faq-list">
       <details class="faq" name="faq"><summary><h3>Do I need to be online when the bot trades?</h3></summary><p>No. With SUTAMM on, the bot executes when every entry condition is met. With SUTAMM off, you get a Telegram card with EXECUTE and SKIP buttons; if you don't answer within 10 minutes, the trade is skipped.</p></details>
-      <details class="faq" name="faq"><summary><h3>Is my Bybit API key safe?</h3></summary><p>It's encrypted with AES-256-GCM and stored on the bot's server, and the plain key is never sent anywhere else. The key only needs read and trade permissions, so leave withdrawals disabled when you create it.</p></details>
+      <details class="faq" name="faq"><summary><h3>Is my BingX API key safe?</h3></summary><p>It's encrypted with AES-256-GCM and stored on the bot's server, and the plain key is never sent anywhere else. Give it read and trade permissions only and switch withdrawals off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></details>
       <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The automated strategies (QuadRot, Donchian, POC VP and the NY session test) trade on their own schedules when you switch them on.</p></details>
-      <details class="faq" name="faq"><summary><h3>Do I need a new Bybit account?</h3></summary><p>No. You link the Bybit account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
-      <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, losses included. REAL mode places real orders on your Bybit account.</p></details>
-      <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active Bybit USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
+      <details class="faq" name="faq"><summary><h3>Do I need a new BingX account?</h3></summary><p>No. You link the BingX account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
+      <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, losses included. REAL mode places real orders on your BingX account.</p></details>
+      <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active BingX USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
       <details class="faq" name="faq"><summary><h3>Does the bot use AI?</h3></summary><p>No. Setups come from a deterministic SMC/ICT rule set (4H bias, 1H agreement, 5M confirmation) with a strict reward-to-risk gate. No language model decides a trade.</p></details>
     </div>
   </div>
@@ -439,45 +427,6 @@ html,body{max-width:100%;overflow-x:hidden}
   </div>
 </section>
 
-<div class="ticker-section" role="region" aria-label="Follow us">
-  <div class="ticker-label">FOLLOW US</div>
-  <div class="ticker-wrap">
-    <div class="ticker-track">
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-label="Clawmimoto on X"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-label="Clawmimoto on Telegram"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-label="Clawmimoto on GitHub"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-label="Clawmimoto on TikTok"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-      <a href="https://x.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social x-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.261 5.636 5.903-5.636zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div></a>
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tg-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div></a>
-      <a href="https://github.com/a1exander81" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social gh-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></a>
-      <a href="https://tiktok.com" target="_blank" rel="noopener" class="t-item" aria-hidden="true" tabindex="-1"><div class="t-social tt-bg"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg></div></a>
-    </div>
-  </div>
-</div>
 <section id="cta">
   <div class="cta-inner">
     <div class="cta-tag reveal">Access</div>
@@ -485,7 +434,10 @@ html,body{max-width:100%;overflow-x:hidden}
     <p class="cta-sub reveal">Join the channel for session alerts, trade cards and early access. Every paper trade is public, so you can judge the rules yourself.</p>
     <div class="cta-actions reveal">
       <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill">📡 Join @RightclawTrade</a>
+      <a href="#book" class="btn-ghost">See the paper book</a>
     </div>
+    <p class="join-note cta-note">Access is by invitation: ask in the channel.</p>
+    <p class="risk-line">Leveraged futures can lose money fast, and a position that reaches its liquidation price loses its whole margin. These are paper results, not real-money results. Not financial advice.</p>
   </div>
 </section>
 </main>
@@ -497,7 +449,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <li><a href="#sessions">Sessions</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#findus">Community</a></li>
-    <li><a href="/dashboard.html">Dashboard</a></li>
+    <li><a href="#book">Paper book</a></li>
   </ul>
   <div class="footer-copy">© 2026 Clawmimoto · Not financial advice.</div>
 </footer>
