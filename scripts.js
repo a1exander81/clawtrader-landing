@@ -1,16 +1,21 @@
+/* U-LANDING-AUDIT1-20261211: reduced-motion support, canvas paused off-screen, FAQ library removed,
+   missing semicolons fixed (two IIFEs were being called as functions), phone menu,
+   and the real MOCK paper book in place of the hardcoded "live" panel. */
+const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)
 const html=document.documentElement,themeBtn=document.getElementById("themeBtn")
+const themeLabel=t=>themeBtn.setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme")
 const saved=localStorage.getItem("cm-theme")
 const init=saved||(window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")
-html.setAttribute("data-theme",init);themeBtn.textContent=init==="dark"?"☀️":"🌙"
+html.setAttribute("data-theme",init);themeBtn.textContent=init==="dark"?"☀️":"🌙";themeLabel(init)
 themeBtn.addEventListener("click",()=>{
   const next=html.getAttribute("data-theme")==="dark"?"light":"dark"
-  html.setAttribute("data-theme",next);themeBtn.textContent=next==="dark"?"☀️":"🌙"
+  html.setAttribute("data-theme",next);themeBtn.textContent=next==="dark"?"☀️":"🌙";themeLabel(next)
   localStorage.setItem("cm-theme",next)
 })
 const canvas=document.getElementById("wormhole-canvas")
 const ctx=canvas.getContext("2d")
 function resizeCanvas(){canvas.width=innerWidth;canvas.height=document.getElementById("hero").offsetHeight||innerHeight}
-resizeCanvas();window.addEventListener("resize",resizeCanvas)
+resizeCanvas();window.addEventListener("resize",()=>{resizeCanvas();if(RM)frame()})
 class Beam{
   constructor(){this.reset(true)}
   reset(init){
@@ -78,16 +83,22 @@ function drawGlow(){
   g.addColorStop(0,"rgba(255,85,0,0.04)");g.addColorStop(0.5,"rgba(80,40,180,0.015)");g.addColorStop(1,"rgba(0,0,0,0)")
   ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height)
 }
-function animate(){
+function frame(){
   ctx.clearRect(0,0,canvas.width,canvas.height)
   drawGlow()
   beams.forEach(b=>{
     b.cx=canvas.width*(0.52+mX*0.06);b.cy=canvas.height*(0.48+mY*0.05)
     b.update();b.draw(ctx)
   })
-  requestAnimationFrame(animate)
 }
-animate()
+let heroOn=true,raf=0
+function animate(){frame();raf=heroOn?requestAnimationFrame(animate):0}
+if(RM){for(let i=0;i<120;i++)beams.forEach(b=>b.update());frame()}
+else{
+  animate()
+  // stop drawing while the hero is off-screen
+  new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn&&!raf)animate()}).observe(document.getElementById("hero"))
+}
 function addTilt(sel){
   document.querySelectorAll(sel).forEach(card=>{
     card.addEventListener("mousemove",e=>{
@@ -101,8 +112,8 @@ function addTilt(sel){
     })
   })
 }
-addTilt(".sess-card");addTilt(".feat-item");addTilt(".how-item");addTilt(".social-card")
-if(innerWidth<=900){
+if(!RM){addTilt(".sess-card");addTilt(".feat-item");addTilt(".how-item");addTilt(".social-card")}
+if(innerWidth<=900&&!RM){
   const cards=document.querySelectorAll(".sess-card,.feat-item,.social-card")
   const mObs=new IntersectionObserver(entries=>{
     entries.forEach(e=>{
@@ -122,13 +133,8 @@ window.addEventListener("scroll",()=>{
   document.getElementById("nav").style.boxShadow=scrollY>60?"0 4px 40px rgba(0,0,0,0.5)":"none"
 })
 
-document.addEventListener("DOMContentLoaded", function(){
-  new Accordion(".ac-container", {
-    duration: 400,
-    showMultiple: false,
-    openOnInit: []
-  });
-});
+;/* FAQ is native <details name="faq"> now: no accordion library or init needed.
+   The leading semicolon keeps the scroll handler above from being called by the IIFE below. */
 
 /* ── Wallet Connect (multi-provider EVM, EIP-6963 discovery) ──
    Detects every installed EVM wallet (MetaMask, OKX Wallet, Coinbase Wallet, Rabby,
@@ -278,7 +284,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   render()
   silentReconnect()
-})()
+})();
 
 /* ── Scroll-linked hero parallax (real scroll-tied depth, not just fade-in) ── */
 /* U-LANDING-PARALLAX2: added .hero-glow background plane for a third depth
@@ -307,12 +313,13 @@ document.addEventListener("DOMContentLoaded", function(){
     if(!ticking){requestAnimationFrame(applyParallax);ticking=true}
   },{passive:true})
   applyParallax()
-})()
+})();
 
 /* ── Magnetic button hover (cursor attraction on primary CTAs) ──
    Bakes in the existing -2px hover lift since setting inline transform
    here overrides the CSS :hover translateY rule. */
 (function(){
+  if(RM)return
   document.querySelectorAll(".btn-fill").forEach(b=>{
     b.addEventListener("mousemove",e=>{
       const r=b.getBoundingClientRect()
@@ -324,4 +331,75 @@ document.addEventListener("DOMContentLoaded", function(){
       b.style.transform="translate(0,0)"
     })
   })
-})()
+})();
+
+/* ── Phone menu ── */
+;(function(){
+  const btn=document.getElementById("menuBtn"),links=document.getElementById("navLinks")
+  if(!btn||!links)return
+  function set(open){
+    links.classList.toggle("open",open)
+    btn.setAttribute("aria-expanded",String(open))
+    btn.setAttribute("aria-label",open?"Close menu":"Open menu")
+  }
+  btn.addEventListener("click",()=>set(!links.classList.contains("open")))
+  links.addEventListener("click",e=>{if(e.target.closest("a"))set(false)})
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&links.classList.contains("open")){set(false);btn.focus()}})
+  window.addEventListener("resize",()=>{if(innerWidth>900)set(false)})
+})();
+
+/* ── The operator's real MOCK paper book (same source and maths as the public dashboard,
+   web/dboard/public/portfolio.html in the bot repo). Read-only, public anon key. ── */
+;(function(){
+  const box=document.getElementById("book")
+  if(!box)return
+  const API="https://aauypnqsmyxzacchbiya.supabase.co/rest/v1/"
+  const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhdXlwbnFzbXl4emFjY2hiaXlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Nzg2MDUsImV4cCI6MjA5MjU1NDYwNX0.H8RbnYbUb55jr0RnOVpca2wkYgv_jKs8NuUHjruqWls"
+  const TG="7093901111",START=10000,PAGE=1000
+  const $=id=>document.getElementById(id)
+  const state=$("bookState")
+  const money=n=>(n<0?"-$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
+  async function page(off,signal){
+    const r=await fetch(API+"trades?select=profit_abs,close_date,open_date,is_open&user_id=eq."+TG+"&order=id.asc&limit="+PAGE+"&offset="+off,
+      {headers:{apikey:KEY,Authorization:"Bearer "+KEY},signal})
+    if(!r.ok)throw new Error("supabase "+r.status)
+    return r.json()
+  }
+  function set(id,txt,cls){const el=$(id);el.textContent=txt;el.className="mr-val "+cls}
+  function drawCurve(c){
+    const svg=$("bkCurve"),lo=Math.min(...c),hi=Math.max(...c),span=(hi-lo)||1,n=(c.length-1)||1
+    const y=v=>(56-(v-lo)/span*52).toFixed(1)
+    const line="M"+c.map((v,i)=>(i/n*300).toFixed(1)+","+y(v)).join(" L")
+    const up=c[c.length-1]>=START
+    svg.innerHTML='<path d="M0,'+y(START)+' L300,'+y(START)+'" style="stroke:var(--text);stroke-opacity:0.4" stroke-dasharray="3 4" fill="none"/>'
+      +'<path d="'+line+'" style="stroke:'+(up?"var(--teal)":"#FF3B5C")+'" stroke-width="1.5" fill="none"/>'
+    svg.setAttribute("aria-label","Paper balance over "+(c.length-1).toLocaleString("en-US")+" closed trades, from $10,000 to $"+Math.round(c[c.length-1]).toLocaleString("en-US")+". The dashed line is the starting balance.")
+  }
+  function render(rows){
+    const closed=rows.filter(r=>!r.is_open).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)))
+    if(!closed.length){state.textContent="No closed paper trades yet.";return}
+    const pnl=closed.map(r=>+r.profit_abs||0),net=pnl.reduce((a,b)=>a+b,0),wins=pnl.filter(p=>p>0).length
+    let eq=START,peak=START,dd=0
+    const curve=[START]
+    pnl.forEach(p=>{eq+=p;curve.push(eq);if(eq>peak)peak=eq;dd=Math.max(dd,(peak-eq)/peak)})
+    set("bkTrades",closed.length.toLocaleString("en-US"),"neu")
+    set("bkWin",(wins/closed.length*100).toFixed(1)+"%","neu")
+    set("bkPnl",money(net)+" ("+(net>=0?"+":"")+(net/START*100).toFixed(2)+"%)",net>=0?"up":"dn")
+    set("bkDd",dd>0?"-"+(dd*100).toFixed(1)+"%":"0%",dd>0?"dn":"neu")
+    set("bkOpen",String(rows.length-closed.length),"neu")
+    const first=rows.map(r=>r.open_date).filter(Boolean).sort()[0]
+    if(first)$("bkSince").textContent=new Date(first).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})
+    drawCurve(curve)
+    state.textContent=""
+  }
+  ;(async()=>{
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000)
+    try{
+      const rows=[]
+      for(let off=0;off<50000;off+=PAGE){const b=await page(off,ctl.signal);rows.push(...b);if(b.length<PAGE)break}
+      render(rows)
+    }catch(e){
+      state.textContent="Couldn’t load the paper book just now. The full book is one tap away below."
+    }finally{clearTimeout(timer)}
+  })()
+})();
