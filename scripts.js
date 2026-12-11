@@ -165,12 +165,16 @@ window.addEventListener("scroll",()=>{
   const TG="7093901111",START=10000,PAGE=1000
   const $=id=>document.getElementById(id)
   const state=$("bookState"),retry=$("bkRetry"),tabs=[...document.querySelectorAll(".book-tab[data-venue]")]
+  const panel=$("bookPanel"),summary=$("bkSummary"),home=summary.parentNode,after=summary.nextElementSibling
+  const phone=matchMedia("(max-width:900px)")
+  function place(){if(phone.matches)panel.querySelector(".book-tabs").after(summary);else home.insertBefore(summary,after)}
+  phone.addEventListener("change",place);place()
   const money=n=>(n<0?"-$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
   const bal=n=>"$"+Math.round(n).toLocaleString("en-US")
   const day=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""
   const long=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—"
   const BOOKS={
-    bingx:{label:"current BingX",note:(a,b)=>"The current book, priced from BingX. It started on "+a+", when the bot moved from Bybit to BingX."},
+    bingx:{label:"current BingX",note:(a,b)=>"The current book, priced from BingX. It started on "+a+", after the bot moved from Bybit to BingX on 8 December 2026."},
     bybit:{label:"archived Bybit",note:(a,b)=>"Archived. Priced from Bybit from "+a+" until the bot left Bybit on "+b+"."},
     hyperliquid:{label:"Hyperliquid side",note:(a,b)=>"A separate paper book priced from Hyperliquid, run alongside the main one since "+a+"."}
   }
@@ -253,7 +257,7 @@ window.addEventListener("scroll",()=>{
   tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.venue)))
   async function load(){
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000)
-    loaded=false;retry.disabled=true
+    loaded=false;retry.disabled=true;panel.classList.remove("is-error")
     state.textContent="Loading the paper book…";$("bkAll").textContent=""
     tabs.forEach(t=>{t.hidden=false;t.disabled=true})
     try{
@@ -270,7 +274,7 @@ window.addEventListener("scroll",()=>{
       renderAll()
       if(refocus){const on=tabs.find(t=>t.getAttribute("aria-pressed")==="true");if(on)on.focus()}
     }catch(e){
-      tabs.forEach(t=>{t.hidden=true})
+      tabs.forEach(t=>{t.hidden=true});panel.classList.add("is-error")
       state.textContent="Couldn’t load the paper books just now. Try again, or open the full trade list below."
       retry.hidden=false;retry.disabled=false
       if(fromRetry){fromRetry=false;retry.focus()}
