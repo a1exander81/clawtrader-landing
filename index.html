@@ -362,6 +362,14 @@ main:focus{outline:none}
   .hero-desc{text-align:left}
 }
 /* U-LANDING-POSITIVE1-20261212: positive book narrative; figures and risk line unchanged */
+/* U-LANDING-CRIT8-20261212: phone hero buttons before the card; light fold hover */
+[data-theme="light"] .fv-more summary:hover{color:var(--claw-ink)}
+.mr-from{font-size:0.85em;color:var(--text)}
+@media(max-width:600px){
+  .hero-actions,#hero .join-note{order:0}
+  #bkDd{text-align:right}
+  .mr-from{display:block;font-size:0.72rem}
+}
 </style>
 </head>
 <body>
@@ -372,7 +380,6 @@ main:focus{outline:none}
   <ul class="nav-links" id="navLinks">
     <li><a href="#book">Paper book</a></li>
     <li><a href="#how">How it works</a></li>
-    <li><a href="#sessions">Sessions</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li class="nl-theme"><button type="button" class="nl-theme-btn" id="themeBtn2"></button></li>
@@ -401,7 +408,7 @@ main:focus{outline:none}
     <div class="hero-numbers">
       <div><div class="hero-num-val">3<em>x</em></div><div class="hero-num-lbl">Daily Sessions</div></div>
       <div><div class="hero-num-val">0</div><div class="hero-num-lbl">LLMs in the scan</div></div>
-      <div><div class="hero-num-val">0</div><div class="hero-num-lbl">Withdrawal permissions</div></div>
+      <div><div class="hero-num-val">0</div><div class="hero-num-lbl">Withdrawal rights needed</div></div>
     </div>
   </div>
   <div class="hero-right">
@@ -441,7 +448,7 @@ main:focus{outline:none}
         <div class="metric-row"><span class="mr-label">Closed trades</span><span class="mr-val neu" id="bkTrades">—</span></div>
         <div class="metric-row"><span class="mr-label">Win rate</span><span class="mr-val neu" id="bkWin">—</span></div>
         <div class="metric-row"><span class="mr-label">Net P&amp;L after fees</span><span class="mr-val neu" id="bkPnl">—</span></div>
-        <div class="metric-row"><span class="mr-label">Largest drawdown</span><span class="mr-val neu" id="bkDd">—</span></div>
+        <div class="metric-row"><span class="mr-label">Largest drop from a peak</span><span class="mr-val neu" id="bkDd">—</span></div>
         <div class="metric-row"><span class="mr-label">Open positions (not in the P&amp;L)</span><span class="mr-val neu" id="bkOpen">—</span></div>
         <div class="mini-chart"><svg id="bkCurve" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Paper balance over time"></svg></div>
         <div class="curve-axis"><span id="bkStart"></span><span id="bkLow"></span><span id="bkEnd"></span></div>
@@ -481,7 +488,7 @@ main:focus{outline:none}
         <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🎯</div><div><h3>SUTAMM Autonomous Mode</h3><p>Skip the tap. With SUTAMM on, setups that clear every gate execute without a confirmation window.</p></div></div>
         <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🔍</div><div><h3>Dynamic Scanner</h3><p>Fetches the most active pairs from BingX. Drop a link (TradingView, an X post, an exchange URL) and the bot finds the pair and returns a scored setup.</p></div></div>
         <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛡️</div><div><h3>Liquidation Guard</h3><p>If a setup's stop sits too close to where the position would be liquidated, the bot lowers the leverage on the same margin, so the stop is hit first. A paper position that does reach its liquidation price is closed as liquidated, whole margin lost.</p></div></div>
-        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛑</div><div><h3>Kill Rule</h3><p>Each automated strategy is judged on its own closed trades. Once one has 30 or more and is losing money after fees with 95% confidence, it stops opening trades and tells you.</p></div></div>
+        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛑</div><div><h3>Kill Rule</h3><p>Each automated strategy is judged on its own closed trades. Once one has 30 or more and is losing money after fees with 95% confidence, it stops opening trades, and the operator is alerted.</p></div></div>
       </div>
     </div>
   </div>
@@ -492,7 +499,7 @@ main:focus{outline:none}
     <div class="faq-list">
       <details class="faq" name="faq"><summary><h3>Do I need to be online when the bot trades?</h3></summary><p>No. With SUTAMM on, the bot executes when every entry condition is met. With SUTAMM off, you get a Telegram card with EXECUTE and SKIP buttons; if you don't answer within 10 minutes, the trade is skipped.</p></details>
       <details class="faq" name="faq"><summary><h3>Is my BingX API key safe?</h3></summary><p>It's encrypted with AES-256-GCM and stored on the bot's server, and the plain key is never sent anywhere else. Give it read and trade permissions only and switch withdrawals off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></details>
-      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The operator's book also tests automated strategies (QuadRot, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet. A fourth, POC VP, was switched off on 11 December 2026, when its 114 paper trades so far showed it losing.</p></details>
+      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The operator's book also tests automated strategies (QuadRot, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet. A fourth, POC VP, was switched off on 11 December 2026, when its 114 paper trades at the time showed it losing.</p></details>
       <details class="faq" name="faq"><summary><h3>Do I need a new BingX account?</h3></summary><p>No. You link the BingX account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
       <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, every trade of it. REAL mode places real orders on your BingX account.</p></details>
       <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active BingX USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
@@ -519,7 +526,6 @@ main:focus{outline:none}
   <ul class="footer-links">
     <li><a href="#book">Paper book</a></li>
     <li><a href="#how">How it works</a></li>
-    <li><a href="#sessions">Sessions</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
