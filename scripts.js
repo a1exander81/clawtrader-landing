@@ -172,7 +172,7 @@ window.addEventListener("scroll",()=>{
   const long=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—"
   const BOOKS={
     bingx:{label:"current BingX",note:(a,b)=>"The current book, priced from BingX. It started on "+a+", after the bot moved from Bybit to BingX on 8 December 2026."},
-    bybit:{label:"archived Bybit",note:(a,b)=>"Archived. Priced from Bybit from "+a+" until the bot left Bybit on "+b+"."},
+    bybit:{label:"archived Bybit",note:(a,b)=>"Archived. Priced from Bybit from "+a+" until the bot left Bybit on "+b+". Recorded before paper liquidation was modelled (11 December 2026); a replay estimates some 10x-and-higher trades would have been liquidated."},
     hyperliquid:{label:"Hyperliquid side",note:(a,b)=>"A separate paper book priced from Hyperliquid, run alongside the main one since "+a+"."}
   }
   let byVenue={},loaded=false,fromRetry=false
@@ -209,21 +209,23 @@ window.addEventListener("scroll",()=>{
   function stats(rows){
     const closed=rows.filter(r=>!r.is_open).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)))
     const pnl=closed.map(r=>+r.profit_abs||0),curve=[START]
-    let eq=START,peak=START,dd=0
-    pnl.forEach(p=>{eq+=p;curve.push(eq);if(eq>peak)peak=eq;dd=Math.max(dd,(peak-eq)/peak)})
-    return{closed,pnl,curve,dd,first:rows.map(r=>r.open_date).filter(Boolean).sort()[0]}
+    let eq=START,peak=START,dd=0,ddPeak=START
+    pnl.forEach(p=>{eq+=p;curve.push(eq);if(eq>peak)peak=eq;const d=(peak-eq)/peak;if(d>dd){dd=d;ddPeak=peak}})
+    return{closed,pnl,curve,dd,ddPeak,first:rows.map(r=>r.open_date).filter(Boolean).sort()[0]}
   }
   function renderAll(){
-    const vs=Object.keys(byVenue),el=$("bkAll")
+    const ORD=["bingx","bybit","hyperliquid"],vs=Object.keys(byVenue).sort((a,b)=>(ORD.indexOf(a)+1||9)-(ORD.indexOf(b)+1||9)),el=$("bkAll")
     if(vs.length<2){el.textContent="";return}
-    let n=0,up=0,first=null
+    let n=0,first=null
+    const up=[],NAME={bingx:"BingX",bybit:"the Bybit archive",hyperliquid:"the Hyperliquid side book"}
     vs.forEach(v=>{const s=stats(byVenue[v]);n+=s.closed.length
-      if(s.pnl.reduce((a,b)=>a+b,0)>0)up++
+      if(s.pnl.reduce((a,b)=>a+b,0)>0)up.push(NAME[v]||v)
       if(s.first&&(!first||s.first<first))first=s.first})
-    const W=["None","One","Two","Three"],w=k=>W[k]||String(k)
     el.textContent=(vs.length===3?"All three books":"All "+vs.length+" books")+" together: "+n.toLocaleString("en-US")
       +" closed paper trades since "+long(first)+", every one published."
-      +(up?" "+(up===vs.length?"All "+w(vs.length).toLowerCase()+" books are":w(up)+" of the "+w(vs.length).toLowerCase()+" books "+(up===1?"is":"are"))+" net positive after fees.":"")
+      +(!up.length?"":up.length===vs.length?" All "+(vs.length===3?"three":vs.length)+" books are net positive after fees."
+        :" "+(()=>{const s=up.length<2?up[0]:up.slice(0,-1).join(", ")+" and "+up[up.length-1];return s[0].toUpperCase()+s.slice(1)})()
+        +(up.length===1?" is":" are")+" net positive after fees.")
   }
   const KIND=r=>{const m=r.mode||""
     if(m==="quadrot"||m==="quadrot_hl")return"QuadRot"
@@ -238,14 +240,14 @@ window.addEventListener("scroll",()=>{
   const OPS=["QuadRot","POC VP","Donchian","NY session"],USER=["tapped cards","SUTAMM"]
   const GLOSS={"QuadRot":"5-minute momentum","POC VP":"volume levels, switched off 11 Dec","Donchian":"daily channel breakouts","NY session":"New York hours test"}
   const cnt=x=>"<b>"+x.toLocaleString("en-US")+"</b>"
-  function mix(closed){
+  function mix(closed,venue){
     const c={},net={}
     closed.forEach(r=>{const k=KIND(r);c[k]=(c[k]||0)+1;net[k]=(net[k]||0)+(+r.profit_abs||0)})
     const by=ks=>ks.filter(k=>c[k]).sort((a,b)=>c[b]-c[a])
     const u=by(USER),un=u.reduce((s,k)=>s+c[k],0),uv=u.reduce((s,k)=>s+net[k],0)
     const ops=by(OPS),rest=by(Object.keys(c).filter(k=>!USER.includes(k)&&!OPS.includes(k)))
     let h='<span class="mx"><b>What invited users run</b> (cards you tap, plus SUTAMM auto-execute): '
-      +(un?cnt(un)+" closed trade"+(un>1?"s":"")+', net <b class="'+(uv>=0?"up":"dn")+'">'+money(uv)+"</b>"+(un<30&&closed.length>=30?". Too few to judge yet.":"."):"none in this book.")+"</span>"
+      +(un?cnt(un)+" closed trade"+(un>1?"s":"")+', net <b class="'+(uv>=0?"up":"dn")+'">'+money(uv)+"</b>"+(venue==="bybit"?" (before liquidation was modelled)":"")+(un<30&&closed.length>=30?". Too few to judge yet.":"."):"none in this book.")+"</span>"
     if(ops.length)h+='<span class="mx"><b>Operator-only tests</b>, not open to invited users: '+ops.map(k=>cnt(c[k])+" "+k+" ("+GLOSS[k]+")").join(" · ")+".</span>"
     if(rest.length)h+='<span class="mx">Also in this book: '+rest.map(k=>cnt(c[k])+" "+k).join(" · ")+".</span>"
     $("bkMix").innerHTML=h
@@ -255,7 +257,7 @@ window.addEventListener("scroll",()=>{
     if(!loaded)return
     tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.venue===venue)))
     const rows=byVenue[venue]||[],book=BOOKS[venue]
-    const {closed,pnl,curve,dd}=stats(rows)
+    const {closed,pnl,curve,dd,ddPeak}=stats(rows)
     set("bkOpen",String(rows.length-closed.length),"neu")
     const first=rows.map(r=>r.open_date).filter(Boolean).sort()[0]
     clear()
@@ -272,8 +274,9 @@ window.addEventListener("scroll",()=>{
     set("bkWin",(wins/closed.length*100).toFixed(1)+"%","neu")
     set("bkPnl",money(net)+" ("+(net>=0?"+":"")+pct.toFixed(2)+"%)",net>=0?"up":"dn")
     set("bkDd",dd>0?"-"+(dd*100).toFixed(1)+"%":"0%",dd>0?"dn":"neu")
+    if(dd>0)$("bkDd").insertAdjacentHTML("beforeend",'<span class="mr-from"> from '+bal(ddPeak)+"</span>")
     $("bkLast").textContent=long(lastClose)
-    mix(closed)
+    mix(closed,venue)
     $("bkNote").textContent=book.note(long(first),long(lastClose))+" Paper trading from a $10,000 start."
     $("bkSummary").textContent="The "+book.label+" book: "+(pct>=0?"+":"")+pct.toFixed(2)+"% after fees, across "
       +closed.length.toLocaleString("en-US")+" closed paper trade"+(closed.length===1?"":"s")+"."+(closed.length<30?" Early days for this book.":"")
@@ -294,7 +297,7 @@ window.addEventListener("scroll",()=>{
       const refocus=fromRetry;fromRetry=false
       retry.hidden=true;retry.disabled=false
       tabs.forEach(t=>{t.hidden=!byVenue[t.dataset.venue];t.disabled=false})
-      $("bkUpdated").textContent="updated "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
+      $("bkUpdated").textContent="loaded "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
       show(byVenue.bingx?"bingx":Object.keys(byVenue)[0]||"bingx")
       renderAll()
       if(refocus){const on=tabs.find(t=>t.getAttribute("aria-pressed")==="true");if(on)on.focus()}
