@@ -93,7 +93,7 @@
       { "name": "The One Signal Rule", "body": "Orange means \"act here\" or \"you are here\". If an element is orange and isn't a button, the selected tab, the wordmark or a link, it's wrong.", "section": "colors" },
       { "name": "The Figures Only Rule", "body": "Teal and red are reserved for real numbers. Never use them for decoration, icons or section accents.", "section": "colors" },
       { "name": "The Mono Means Measured Rule", "body": "Any number a visitor might check (price, %, balance, count, time) is set in JetBrains Mono with tabular figures. Prose numbers inside sentences stay in DM Sans.", "section": "typography" },
-      { "name": "The Two-Line Slogan Rule", "body": "Section headlines are two lines, each a short sentence ending in a full stop, in caps. One per section.", "section": "typography" },
+      { "name": "The Two-Line Slogan Rule", "body": "Section headlines are two lines, each a short sentence ending in a full stop, in caps. One per section. The CTA (the page's closing slogan, set larger) and the FAQ heading (a question) are exempt.", "section": "typography" },
       { "name": "The Evidence First Rule", "body": "On every width, the first thing below each headline in the hero and the book is either an action or a real artifact (card, panel), never a decorative block.", "section": "layout" },
       { "name": "The No Glow Rule", "body": "No coloured shadows, glows or radial colour washes. Depth is black shadow and tonal panels; orange never casts light.", "section": "elevation" }
     ],
