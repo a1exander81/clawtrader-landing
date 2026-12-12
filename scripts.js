@@ -165,10 +165,7 @@ window.addEventListener("scroll",()=>{
   const TG="7093901111",START=10000,PAGE=1000
   const $=id=>document.getElementById(id)
   const state=$("bookState"),retry=$("bkRetry"),tabs=[...document.querySelectorAll(".book-tab[data-venue]")]
-  const panel=$("bookPanel"),summary=$("bkSummary"),home=summary.parentNode,after=summary.nextElementSibling
-  const phone=matchMedia("(max-width:900px)")
-  function place(){if(phone.matches)panel.querySelector(".book-tabs").after(summary);else home.insertBefore(summary,after)}
-  phone.addEventListener("change",place);place()
+  const panel=$("bookPanel")
   const money=n=>(n<0?"-$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
   const bal=n=>"$"+Math.round(n).toLocaleString("en-US")
   const day=d=>d?new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""
@@ -246,10 +243,11 @@ window.addEventListener("scroll",()=>{
     const u=by(USER),un=u.reduce((s,k)=>s+c[k],0),uv=u.reduce((s,k)=>s+net[k],0)
     const ops=by(OPS),rest=by(Object.keys(c).filter(k=>!USER.includes(k)&&!OPS.includes(k)))
     let h='<span class="mx"><b>What invited users run</b> (cards you tap, plus SUTAMM auto-execute): '
-      +(un?cnt(un)+" closed trade"+(un>1?"s":"")+', net <b class="'+(uv>=0?"up":"dn")+'">'+money(uv)+"</b>"+(un<30?". Too few to judge yet.":"."):"none in this book.")+"</span>"
+      +(un?cnt(un)+" closed trade"+(un>1?"s":"")+', net <b class="'+(uv>=0?"up":"dn")+'">'+money(uv)+"</b>"+(un<30&&closed.length>=30?". Too few to judge yet.":"."):"none in this book.")+"</span>"
     if(ops.length)h+='<span class="mx"><b>Operator-only tests</b>, not open to invited users: '+ops.map(k=>cnt(c[k])+" "+k+" ("+GLOSS[k]+")").join(" · ")+".</span>"
     if(rest.length)h+='<span class="mx">Also in this book: '+rest.map(k=>cnt(c[k])+" "+k).join(" · ")+".</span>"
     $("bkMix").innerHTML=h
+    $("bkMixSum").textContent="What's in this book: "+(un?un.toLocaleString("en-US")+" of "+closed.length.toLocaleString("en-US"):"none of its "+closed.length.toLocaleString("en-US"))+" trades are what invited users run"
   }
   function show(venue){
     if(!loaded)return
@@ -327,7 +325,8 @@ window.addEventListener("scroll",()=>{
 (function(){
   const b=document.getElementById("themeBtn2"),main=document.getElementById("themeBtn")
   if(!b||!main)return
-  const sync=()=>{b.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️ Light theme":"🌙 Dark theme"}
+  const sync=()=>{const dark=document.documentElement.getAttribute("data-theme")==="dark"
+    b.innerHTML='<span aria-hidden="true">'+(dark?"☀️":"🌙")+"</span> "+(dark?"Light theme":"Dark theme")}
   sync()
   b.addEventListener("click",()=>{main.click();sync()})
 })();
