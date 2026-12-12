@@ -180,7 +180,7 @@ window.addEventListener("scroll",()=>{
   }
   let byVenue={},loaded=false,fromRetry=false
   async function page(off,signal){
-    const r=await fetch(API+"trades?select=venue,profit_abs,close_date,open_date,is_open&user_id=eq."+TG+"&order=id.asc&limit="+PAGE+"&offset="+off,
+    const r=await fetch(API+"trades?select=venue,mode,session,profit_abs,close_date,open_date,is_open&user_id=eq."+TG+"&order=id.asc&limit="+PAGE+"&offset="+off,
       {headers:{apikey:KEY,Authorization:"Bearer "+KEY},signal})
     if(!r.ok)throw new Error("supabase "+r.status)
     return r.json()
@@ -188,7 +188,7 @@ window.addEventListener("scroll",()=>{
   function set(id,txt,cls){const el=$(id);el.textContent=txt;el.className="mr-val "+cls}
   function clear(){
     ["bkTrades","bkWin","bkPnl","bkDd"].forEach(id=>set(id,"—","neu"))
-    ;["bkStart","bkLow","bkEnd","bkSummary"].forEach(id=>{$(id).textContent=""})
+    ;["bkStart","bkLow","bkEnd","bkSummary","bkMix"].forEach(id=>{$(id).textContent=""})
     $("bkCurve").innerHTML="";$("bkLast").textContent="—"
   }
   function drawCurve(c,dates){
@@ -226,6 +226,25 @@ window.addEventListener("scroll",()=>{
     el.textContent=(vs.length===3?"All three books":"All "+vs.length+" books")+" together: "+n.toLocaleString("en-US")
       +" closed paper trades since "+long(first)+". The worst drawdown in any of them was "+(worst.dd*100).toFixed(1)+"%, in the "+BOOKS[worst.v].label+" book."
   }
+  const KIND=r=>{const m=r.mode||""
+    if(m==="quadrot"||m==="quadrot_hl")return"QuadRot"
+    if(m==="pocvp")return"POC VP"
+    if(m==="donchian")return"Donchian"
+    if(m==="nysess"||m==="ny_session")return"NY session"
+    if(m==="sutamm"||r.session==="sutamm")return"SUTAMM"
+    if(m==="livingcard")return"tapped cards"
+    if(m==="manual_legacy")return"older manual trades"
+    if(m==="scalp")return"scalp"
+    return"other"}
+  const OPS=["QuadRot","POC VP","Donchian","NY session"]
+  const and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]
+  function mix(closed){
+    const c={};closed.forEach(r=>{const k=KIND(r);c[k]=(c[k]||0)+1})
+    const parts=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>"<b>"+c[k].toLocaleString("en-US")+"</b> "+k)
+    const ops=OPS.filter(k=>c[k])
+    $("bkMix").innerHTML="What's in it: "+parts.join(" · ")+"."
+      +(ops.length?" "+and(ops)+(ops.length>1?" run":" runs")+" only on the operator's book; invited users can't switch "+(ops.length>1?"them":"it")+" on yet.":"")
+  }
   function show(venue){
     if(!loaded)return
     tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.venue===venue)))
@@ -248,6 +267,7 @@ window.addEventListener("scroll",()=>{
     set("bkPnl",money(net)+" ("+(net>=0?"+":"")+pct.toFixed(2)+"%)",net>=0?"up":"dn")
     set("bkDd",dd>0?"-"+(dd*100).toFixed(1)+"%":"0%",dd>0?"dn":"neu")
     $("bkLast").textContent=long(lastClose)
+    mix(closed)
     $("bkNote").textContent=book.note(long(first),long(lastClose))+" Paper trading from a $10,000 start."
     const verdict=Math.abs(pct)<1?"about break-even ("+(pct>=0?"+":"")+pct.toFixed(2)+"%)":(pct>0?"up "+pct.toFixed(1)+"%":"down "+Math.abs(pct).toFixed(1)+"%")
     $("bkSummary").textContent="The "+book.label+" book, after "+closed.length.toLocaleString("en-US")+" closed paper trade"+(closed.length===1?"":"s")+": "
@@ -282,4 +302,17 @@ window.addEventListener("scroll",()=>{
   }
   retry.addEventListener("click",()=>{fromRetry=true;load()})
   load()
+})();
+
+/* U-LANDING-CRIT5-20261212: session times in the visitor's own time zone (SGT stays for SGT visitors and without JS) */
+(function(){
+  const clocks=document.querySelectorAll(".sess-clock[data-utc]")
+  if(!clocks.length||new Date().getTimezoneOffset()===-480)return
+  clocks.forEach(el=>{
+    const [h,m]=el.dataset.utc.split(":").map(Number),d=new Date()
+    d.setUTCHours(h,m,0,0)
+    const sgt=el.textContent
+    el.textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" your time"
+    el.title=sgt
+  })
 })();
