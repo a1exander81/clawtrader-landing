@@ -106,7 +106,7 @@ The page is a public trading record first and marketing second. Two artifacts ca
 
 The frame is a dark trading terminal at night: near-black navy, one signal orange, moonlight text, and numbers set in a monospace with tabular figures. Density is moderate: big Bebas headlines with air around them, then tight, data-dense panels. Light theme is a full equal, not an afterthought; every colour has a light-theme ink that passes AA.
 
-The atmosphere comes from the artifacts and the type, not from decoration. Owner decision 2026-12-12: the wormhole canvas, the radial glows, the hero grid, the ghost numerals 01–04 and the emoji icon tiles are retired from the baseline (removed in the follow-up change `U-LANDING-BASELINE1`).
+The atmosphere comes from the artifacts and the type, not from decoration. Owner decision 2026-12-12: the wormhole canvas, the radial glows, the hero grid, the ghost numerals 01–04 and the emoji icon tiles are retired from the baseline (removed in `U-LANDING-BASELINE1`, 2026-12-12).
 
 **Key Characteristics:**
 - Evidence leads: the example card and the live book are the two largest designed objects.

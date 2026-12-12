@@ -26,7 +26,7 @@ A cold visitor, mostly on a phone, arriving from X or Telegram. Job: decide in s
 - Headline figures are the full book; "What invited users run" and operator-only tests live in the fold.
 - The Bybit archive carries one factual note: recorded before paper liquidation was modelled.
 - Session clocks show no reward:risk floors or pair lists.
-- Retire the decoration layer (canvas, glows, hero grid, ghost numerals, emoji tiles): follow-up `U-LANDING-BASELINE1`.
+- The decoration layer (canvas, glows, hero grid, ghost numerals, emoji tiles) is retired: removed in `U-LANDING-BASELINE1`.
 
 ## Definition of done
 The page is done when a critique finds no P0 or P1, every factual claim checks out against the bot repo, and the page matches `DESIGN.md` and this brief. After that, a critique round is opened only by: a regression, a new fact from the owner, a deliberate change to this brief or `DESIGN.md`, or a change in the bot that a claim depends on. P2/P3 findings that conflict with an owner decision above are not re-raised.
