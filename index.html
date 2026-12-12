@@ -370,6 +370,11 @@ main:focus{outline:none}
   #bkDd{text-align:right}
   .mr-from{display:block;font-size:0.72rem}
 }
+/* U-LANDING-BASELINE1-20261212: no decoration layer; hover is a neutral shadow (DESIGN.md, The No Glow Rule) */
+.btn-fill:hover{box-shadow:0 10px 24px rgba(0,0,0,0.35)}
+.glass-card:hover{border-color:rgba(255,255,255,0.16)!important;box-shadow:0 4px 24px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.08)!important}
+[data-theme="light"] .glass-card:hover{border-color:rgba(13,18,36,0.16)!important;box-shadow:0 6px 20px rgba(13,18,36,0.08)!important}
+#features::before,#cta::before{display:none}
 </style>
 </head>
 <body>
@@ -393,9 +398,6 @@ main:focus{outline:none}
 </header>
 <main id="main" tabindex="-1">
 <section id="hero">
-  <canvas id="wormhole-canvas"></canvas>
-  <div class="hero-grid"></div>
-  <div class="hero-glow"></div>
   <div class="hero-left">
     <div class="hero-chip"><div class="chip-dot"></div>@Clawmimoto_bot · BingX USDT perpetuals</div>
     <h1 class="hero-h1"><span class="dim">TRADE</span><br><span class="hot">LIKE A</span><br><span class="dim">MACHINE</span></h1>
@@ -473,10 +475,10 @@ main:focus{outline:none}
       </ol>
     </div>
     <div class="how-grid">
-      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">01</div><div class="how-icon">🔗</div><h3>Connect BingX</h3><p>Once you're invited, create a BingX API key with read and trade permissions only and withdrawals switched off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></div>
-      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">02</div><div class="how-icon">⚙️</div><h3>Set Risk Profile</h3><p>Choose DEFAULT mode (fixed leverage and margin) or DYNAMIC mode, where the bot sizes each position from the setup's confidence and reward-to-risk.</p></div>
-      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">03</div><div class="how-icon">🤖</div><h3>Bot Scans</h3><p>Before each session the bot fetches live BingX data, runs its three-layer check (the 4-hour trend, agreement on the 1-hour chart, confirmation on the 5-minute chart) and sends only the setups that pass every layer.</p></div>
-      <div class="how-item glass-card reveal"><div class="how-num" aria-hidden="true">04</div><div class="how-icon">✅</div><h3>Approve or Skip</h3><p>One tap in Telegram. Stop and target go in with the order, and the position is tracked live until it hits one of them or you close it. No answer in ten minutes and the card is skipped for you.</p></div>
+      <div class="how-item glass-card reveal"><h3>Connect BingX</h3><p>Once you're invited, create a BingX API key with read and trade permissions only and withdrawals switched off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></div>
+      <div class="how-item glass-card reveal"><h3>Set Risk Profile</h3><p>Choose DEFAULT mode (fixed leverage and margin) or DYNAMIC mode, where the bot sizes each position from the setup's confidence and reward-to-risk.</p></div>
+      <div class="how-item glass-card reveal"><h3>Bot Scans</h3><p>Before each session the bot fetches live BingX data, runs its three-layer check (the 4-hour trend, agreement on the 1-hour chart, confirmation on the 5-minute chart) and sends only the setups that pass every layer.</p></div>
+      <div class="how-item glass-card reveal"><h3>Approve or Skip</h3><p>One tap in Telegram. Stop and target go in with the order, and the position is tracked live until it hits one of them or you close it. No answer in ten minutes and the card is skipped for you.</p></div>
     </div>
   </div>
 </section>
@@ -485,10 +487,10 @@ main:focus{outline:none}
     <h2 class="section-h reveal">EVERY RULE.<br>AUTOMATED.</h2>
     <div class="feat-layout">
       <div class="feat-list">
-        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🎯</div><div><h3>SUTAMM Autonomous Mode</h3><p>Skip the tap. With SUTAMM on, setups that clear every gate execute without a confirmation window.</p></div></div>
-        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🔍</div><div><h3>Dynamic Scanner</h3><p>Fetches the most active pairs from BingX. Drop a link (TradingView, an X post, an exchange URL) and the bot finds the pair and returns a scored setup.</p></div></div>
-        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛡️</div><div><h3>Liquidation Guard</h3><p>If a setup's stop sits too close to where the position would be liquidated, the bot lowers the leverage on the same margin, so the stop is hit first. A paper position that does reach its liquidation price is closed as liquidated, whole margin lost.</p></div></div>
-        <div class="feat-item glass-card reveal"><div class="feat-icon-wrap">🛑</div><div><h3>Kill Rule</h3><p>Each automated strategy is judged on its own closed trades. Once one has 30 or more and is losing money after fees with 95% confidence, it stops opening trades, and the operator is alerted.</p></div></div>
+        <div class="feat-item glass-card reveal"><div><h3>SUTAMM Autonomous Mode</h3><p>Skip the tap. With SUTAMM on, setups that clear every gate execute without a confirmation window.</p></div></div>
+        <div class="feat-item glass-card reveal"><div><h3>Dynamic Scanner</h3><p>Fetches the most active pairs from BingX. Drop a link (TradingView, an X post, an exchange URL) and the bot finds the pair and returns a scored setup.</p></div></div>
+        <div class="feat-item glass-card reveal"><div><h3>Liquidation Guard</h3><p>If a setup's stop sits too close to where the position would be liquidated, the bot lowers the leverage on the same margin, so the stop is hit first. A paper position that does reach its liquidation price is closed as liquidated, whole margin lost.</p></div></div>
+        <div class="feat-item glass-card reveal"><div><h3>Kill Rule</h3><p>Each automated strategy is judged on its own closed trades. Once one has 30 or more and is losing money after fees with 95% confidence, it stops opening trades, and the operator is alerted.</p></div></div>
       </div>
     </div>
   </div>
