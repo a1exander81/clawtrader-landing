@@ -19,7 +19,7 @@ const obs=new IntersectionObserver(entries=>{
 },{threshold:0.1})
 revEls.forEach(r=>obs.observe(r))
 window.addEventListener("scroll",()=>{
-  document.getElementById("nav").style.boxShadow=scrollY>60?"0 4px 40px rgba(0,0,0,0.5)":"none"
+  document.getElementById("nav").classList.toggle("scrolled",scrollY>60)
 })
 
 ;/* FAQ is native <details name="faq"> now: no accordion library or init needed.

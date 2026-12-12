@@ -159,7 +159,7 @@ One loud accent on a quiet night palette; colour carries meaning, never mood.
 
 **The Mono Means Measured Rule.** Any number a visitor might check (price, %, balance, count, time) is set in JetBrains Mono with tabular figures. Prose numbers inside sentences stay in DM Sans.
 
-**The Two-Line Slogan Rule.** Section headlines are two lines, each a short sentence ending in a full stop, in caps. One per section.
+**The Two-Line Slogan Rule.** Section headlines are two lines, each a short sentence ending in a full stop, in caps. One per section. The CTA (the page's closing slogan, set larger) and the FAQ heading (a question) are exempt.
 
 ## Layout
 
@@ -197,7 +197,7 @@ Gently rounded, never pill-shaped except the hero chip. Controls 8px; FAQ items 
 - **Phones:** every control at least 44px tall.
 
 ### Book tabs
-- **Style:** three equal tabs (BingX · now, Bybit · archive, Hyperliquid · side book), 44px, hairline border, slate text; a grid of three on phones with the sub-label under the name.
+- **Style:** three equal tabs (BingX / now, Bybit / archive, Hyperliquid / side book), 44px, hairline border, slate text, the sub-label under the name; a grid of three on phones.
 - **State:** selected tab is a solid signal-orange fill with navy text (`aria-pressed="true"`).
 
 ### Book panel (signature)

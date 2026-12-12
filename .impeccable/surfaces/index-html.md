@@ -15,7 +15,7 @@ A cold visitor, mostly on a phone, arriving from X or Telegram. Job: decide in s
 1. **Hero:** chip, slogan "TRADE LIKE A MACHINE", one paragraph, Join + "See the paper book", invitation note, three stats, example card (MOCK, figures that add up, not-financial-advice line inside).
 2. **Paper book `#book`:** "EVERY TRADE. ON THE RECORD."; intro; live all-books line; risk line; panel (tabs, verdict, five metrics, curve, folded "What's in this book", note, "See every trade").
 3. **How it works `#how`:** "THREE SESSIONS. ONE DECISION."; intro; scan-time clocks `#sessions` in visitor time; four steps.
-4. **Features `#features`:** "EVERY RULE. AUTOMATED."; four mechanisms with exact thresholds (incl. Liquidation Guard, Kill Rule); Telegram strip.
+4. **Features `#features`:** "EVERY RULE. AUTOMATED."; one intro line; four mechanisms (Liquidation Guard and Kill Rule state their thresholds). No Telegram strip: the Join buttons carry the channel.
 5. **FAQ `#faq`:** seven questions, native details, one open at a time.
 6. **CTA `#cta`:** "LET THE RULES TRADE."; Join; invitation note; risk line.
 

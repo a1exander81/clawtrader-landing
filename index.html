@@ -49,14 +49,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .nav-btn{background:var(--claw);color:var(--on-claw);padding:0.5rem 1.25rem;border-radius:6px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:all 0.2s}
 .nav-btn:hover{background:var(--claw2);transform:translateY(-1px)}
 #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 2.5rem 4rem;position:relative;overflow:hidden;gap:4rem}
-#wormhole-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
-.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,85,0,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,85,0,0.02) 1px,transparent 1px);background-size:80px 80px}
 /* U-LANDING-AUDIT2-20261211: ported from styles.css (not loaded by any page) */
-.hero-glow{position:absolute;top:12%;right:2%;width:44%;height:68%;z-index:1;background:radial-gradient(ellipse at center,rgba(255,85,0,0.22),rgba(255,128,64,0.08) 45%,transparent 72%);filter:blur(70px);pointer-events:none}
 .hero-left{position:relative;z-index:2}.hero-right{position:relative;z-index:2}
 .hero-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,85,0,0.08);border:1px solid rgba(255,85,0,0.22);padding:0.35rem 0.9rem;border-radius:100px;font-family:var(--mono);font-size:0.7rem;color:var(--claw2);letter-spacing:0.08em;margin-bottom:1.75rem;animation:fadeUp 0.5s ease both}
 .chip-dot{width:5px;height:5px;border-radius:50%;background:var(--claw)}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
 .hero-h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3.5rem,7vw,6.5rem);line-height:0.95;letter-spacing:0.01em;margin-bottom:1.5rem;animation:fadeUp 0.5s ease 0.1s both}
 .hero-h1 .dim{color:rgba(238,242,255,0.42)}
 [data-theme="light"] .hero-h1 .dim{color:rgba(13,18,36,0.5)}
@@ -73,39 +69,28 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .hero-num-val{font-family:"Bebas Neue",sans-serif;font-size:2.2rem;line-height:1;color:var(--white)}
 .hero-num-val em{color:var(--claw);font-style:normal}
 .hero-num-lbl{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px}
-.terminal{background:rgba(8,14,28,0.92);border:1px solid rgba(255,85,0,0.15);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.6);backdrop-filter:blur(20px);animation:fadeUp 0.6s ease 0.5s both;position:relative}
+.terminal{background:rgba(8,14,28,0.92);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.6);backdrop-filter:blur(20px);animation:fadeUp 0.6s ease 0.5s both;position:relative}
 [data-theme="light"] .terminal{background:rgba(255,255,255,0.94)}
-.terminal::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--claw),transparent)}
 .glass-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);box-shadow:0 4px 24px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.05);transition:transform 0.35s ease,box-shadow 0.35s ease,border-color 0.3s;transform-style:preserve-3d;cursor:default}
-.glass-card:hover{border-color:rgba(255,85,0,0.25)!important;box-shadow:0 20px 50px rgba(255,85,0,0.1),inset 0 1px 0 rgba(255,255,255,0.1)!important}
 [data-theme="light"] .glass-card{background:rgba(255,255,255,0.65)!important;border-color:rgba(0,0,0,0.07)!important;box-shadow:0 4px 24px rgba(0,0,0,0.06)!important}
 .section{padding:7rem 2.5rem;position:relative}
 .section-inner{max-width:1100px;margin:0 auto}
-.section-tag{font-family:var(--mono);font-size:0.7rem;color:var(--claw);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
-.section-tag::before{content:"";width:20px;height:1px;background:var(--claw)}
 .section-h{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;margin-bottom:1.25rem;letter-spacing:0.02em}
 .section-sub{color:var(--text);font-size:1rem;line-height:1.75;font-weight:300;max-width:520px}
 #how{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:3.5rem}
 .how-item{border-radius:16px;padding:2.5rem 2rem;position:relative}
-.how-num{font-family:"Bebas Neue",sans-serif;font-size:5rem;line-height:1;color:rgba(255,85,0,0.07);position:absolute;top:1rem;right:1rem}
-.how-icon{font-size:1.75rem;margin-bottom:1rem}
 .how-item h3{font-size:1rem;font-weight:600;margin-bottom:0.5rem}
 .how-item p{color:var(--text);font-size:0.85rem;line-height:1.65;font-weight:300}
-.sm-val{font-family:var(--mono);font-size:0.9rem;font-weight:700;color:var(--white)}
-.sm-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
 #features{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
 #features::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 40%,rgba(255,85,0,0.04) 0%,transparent 60%);pointer-events:none}
 .feat-layout{margin-top:3.5rem}
 .feat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
 .feat-item{display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem;border-radius:14px}
-.feat-icon-wrap{width:42px;height:42px;flex-shrink:0;background:linear-gradient(135deg,rgba(255,85,0,0.15),rgba(255,128,64,0.05));border:1px solid rgba(255,85,0,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
 .feat-item h3{font-size:0.95rem;font-weight:600;margin-bottom:0.3rem}
 .feat-item p{color:var(--text);font-size:0.82rem;line-height:1.6;font-weight:300}
 .feat-visual{border-radius:18px;overflow:hidden;position:relative}
-.feat-visual::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--claw),transparent)}
 .fv-header{padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:0.75rem;color:var(--text);display:flex;align-items:center;gap:8px}
-.fv-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
 .fv-body{padding:1.5rem}
 .metric-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.82rem}
 [data-theme="light"] .metric-row{border-bottom-color:rgba(0,0,0,0.05)}
@@ -134,29 +119,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 [data-theme="light"] .faq summary::after{color:var(--claw-ink)}
 .faq p a{color:var(--claw2)}
 .faq p{padding:0 1.25rem 1.25rem;color:var(--text);font-size:0.95rem;line-height:1.7;max-width:68ch}
-#findus{padding:7rem 2.5rem;position:relative;overflow:hidden}
-#findus::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(255,85,0,0.04) 0%,transparent 70%);pointer-events:none}
-.social-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.25rem;margin-top:3.5rem}
-.social-card{border-radius:20px;padding:2.5rem 2rem;text-align:center;text-decoration:none;color:var(--white);display:flex;flex-direction:column;align-items:center;gap:1.25rem}
-.social-logo-wrap{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.1);transition:all 0.3s}
-.social-card:hover .social-logo-wrap{transform:scale(1.08);border-color:rgba(255,85,0,0.3)}
-.x-bg{background:linear-gradient(135deg,#0f0f0f,#1a1a2e)}
-.tg-bg{background:linear-gradient(135deg,#0077b6,#023e8a)}
-.tt-bg{background:linear-gradient(135deg,#0f0f0f,#1a1a1a)}
-.social-card h3{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:0.05em}
-.social-card p{color:var(--text);font-size:0.85rem;line-height:1.65;font-weight:300;max-width:220px}
-.social-tag{font-family:var(--mono);font-size:0.7rem;color:var(--claw);background:rgba(255,85,0,0.08);border:1px solid rgba(255,85,0,0.2);padding:0.25rem 0.75rem;border-radius:100px;letter-spacing:0.05em}
-.coming-tag{font-family:var(--mono);font-size:0.72rem;color:var(--text);background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:0.2rem 0.6rem;border-radius:100px;letter-spacing:0.08em}
 #cta{text-align:center;padding:8rem 2.5rem;position:relative;overflow:hidden}
 #cta::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(255,85,0,0.07) 0%,transparent 65%);pointer-events:none}
 .cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
-.cta-tag{font-family:var(--mono);font-size:0.7rem;color:var(--claw);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:1.5rem}
 .cta-h{font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,7vw,5.5rem);line-height:1;letter-spacing:0.02em;margin-bottom:1.25rem}
 .cta-acc{color:var(--claw)}
 .cta-sub{color:var(--text);font-size:1rem;line-height:1.75;font-weight:300;margin-bottom:2.5rem}
 /* U-LANDING-POLISH1-20261211: even line breaks */
 .hero-h1,.section-h,.cta-h,.faq summary h3,.how-item h3,.feat-item h3{text-wrap:balance}
-.hero-desc,.section-sub,.cta-sub,.faq p,.fv-note,.how-item p,.sess-card p,.feat-item p,.social-card p{text-wrap:pretty}
+.hero-desc,.section-sub,.cta-sub,.faq p,.fv-note,.how-item p,.sess-card p,.feat-item p{text-wrap:pretty}
 .cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 footer{padding:2.5rem 2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
 .footer-logo{font-family:"Bebas Neue",sans-serif;font-size:1.25rem;letter-spacing:0.08em;color:var(--white)}
@@ -172,7 +143,7 @@ footer{padding:2.5rem 2.5rem;border-top:1px solid var(--border);display:flex;jus
 html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:900px){
   #hero{grid-template-columns:1fr;padding:5rem 1.25rem 3rem;text-align:center;gap:2rem}
-  .hero-glow{display:none}.hero-desc{max-width:100%}.hero-actions{justify-content:center}.hero-numbers{justify-content:center}
+  .hero-desc{max-width:100%}.hero-actions{justify-content:center}.hero-numbers{justify-content:center}
   nav{padding:0.85rem 1.25rem}
   .menu-btn{display:flex}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:0.25rem 1.25rem 1rem;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 16px 32px rgba(0,0,0,0.35)}
@@ -180,8 +151,8 @@ html,body{max-width:100%;overflow-x:hidden}
   .nav-links a{display:block;padding:0.9rem 0;font-size:1rem;color:var(--white);border-bottom:1px solid var(--border)}
   .nav-links li:last-child a{border-bottom:none}
   .nav-links a::after{display:none}
-  .section{padding:4.5rem 1.25rem}#findus{padding:4.5rem 1.25rem}
-  .how-grid,.sessions-wrap,.social-cards{grid-template-columns:1fr;gap:1.25rem}
+  .section{padding:4.5rem 1.25rem}
+  .how-grid,.sessions-wrap{grid-template-columns:1fr;gap:1.25rem}
   .feat-list{grid-template-columns:1fr}
   footer{flex-direction:column;text-align:center;padding:2rem 1.25rem}
   .footer-links{flex-wrap:wrap;justify-content:center;gap:1rem}
@@ -195,13 +166,13 @@ html,body{max-width:100%;overflow-x:hidden}
   .hero-num-lbl{letter-spacing:0.06em}
 }
 /* light theme: ink variants that pass AA on the light surfaces */
-[data-theme="light"] .section-tag,[data-theme="light"] .cta-tag,[data-theme="light"] .social-tag,[data-theme="light"] .nav-logo .acc,[data-theme="light"] .footer-logo span,[data-theme="light"] .hero-num-val em,[data-theme="light"] .t-prompt,[data-theme="light"] .hero-chip,[data-theme="light"] .cta-acc{color:var(--claw-ink)}
+[data-theme="light"] .nav-logo .acc,[data-theme="light"] .footer-logo span,[data-theme="light"] .hero-num-val em,[data-theme="light"] .hero-chip,[data-theme="light"] .cta-acc{color:var(--claw-ink)}
 /* reduced motion: content shows in place, nothing loops */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal,.js .reveal.vis{opacity:1;transform:none;transition:none}
-  .hero-chip,.hero-h1,.hero-desc,.hero-actions,.hero-numbers,.terminal,.cursor-blink{animation:none}
-  .glass-card,.btn-fill,.btn-ghost,.nav-btn,.social-logo-wrap,.t-social{transition:none}
+  .hero-chip,.hero-h1,.hero-desc,.hero-actions,.hero-numbers,.terminal{animation:none}
+  .glass-card,.btn-fill,.btn-ghost,.nav-btn{transition:none}
 }
 /* U-LANDING-CRIT1-20261211: Telegram card, paper-book section, join and risk notes */
 .tg-card{max-width:440px;margin-left:auto}
@@ -260,16 +231,6 @@ html:not(.js) .book-tabs{display:none}
 }
 /* U-LANDING-CRIT3-20261211: one Telegram card, full-record line, phone book panel, light-theme contrast */
 /* U-LANDING-CRIT3-POLISH-20261211 */
-#findus .social-cards{grid-template-columns:minmax(0,820px)}
-#findus .social-card{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo title tag" "logo text tag";align-items:center;column-gap:1.75rem;row-gap:0.35rem;text-align:left;padding:1.75rem 2rem}
-#findus .social-logo-wrap{grid-area:logo}
-#findus .social-card h3{grid-area:title;align-self:end}
-#findus .social-card p{grid-area:text;align-self:start;max-width:46ch}
-#findus .social-tag{grid-area:tag}
-@media(max-width:600px){
-  #findus .social-card{display:flex;flex-direction:column;text-align:center;padding:2rem 1.5rem}
-  #findus .social-card h3,#findus .social-card p{align-self:auto}
-}
 .book-all+.book-summary{margin-top:0.75rem;font-size:1rem;font-weight:400}
 .tab-sub::before{content:" · "}
 [data-theme="light"] .btn-ghost{background:rgba(13,18,36,0.04);border-color:rgba(13,18,36,0.2)}
@@ -372,9 +333,22 @@ main:focus{outline:none}
 }
 /* U-LANDING-BASELINE1-20261212: no decoration layer; hover is a neutral shadow (DESIGN.md, The No Glow Rule) */
 .btn-fill:hover{box-shadow:0 10px 24px rgba(0,0,0,0.35)}
-.glass-card:hover{border-color:rgba(255,255,255,0.16)!important;box-shadow:0 4px 24px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.08)!important}
-[data-theme="light"] .glass-card:hover{border-color:rgba(13,18,36,0.16)!important;box-shadow:0 6px 20px rgba(13,18,36,0.08)!important}
 #features::before,#cta::before{display:none}
+/* U-LANDING-CRIT9-20261212: baseline conformance (DESIGN.md): mono card figures, no decorative orange or teal, equal tabs */
+.tg-rows dd{font-family:var(--mono)}.tg-rows dd span{font-family:"DM Sans",sans-serif}
+.terminal{border-color:var(--border)}
+.hero-chip{background:rgba(255,255,255,0.03);border-color:var(--border);color:var(--text);letter-spacing:0.03em}
+.chip-dot{background:var(--text)}
+.hero-num-val em,[data-theme="light"] .hero-num-val em{color:inherit}
+.tg-avatar{background:rgba(255,255,255,0.06)}
+[data-theme="light"] .hero-chip{background:rgba(13,18,36,0.03);color:var(--text)}[data-theme="light"] .tg-avatar{background:rgba(13,18,36,0.06)}
+.nav-btn{border-radius:8px;background:linear-gradient(135deg,var(--claw),var(--claw2))}
+.book-tab{flex:1 1 0}
+.join-note{text-wrap:pretty}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.35)}[data-theme="light"] nav.scrolled{box-shadow:0 1px 12px rgba(13,18,36,0.08)}
+/* U-LANDING-CRIT9B-20261212: words inside card figures stay DM Sans; tab sub-label under the name at every width */
+.tg-rows dd .tg-w{color:inherit;font-size:inherit}
+.tab-sub{display:block}.tab-sub::before{content:none}.book-tab{line-height:1.25;padding-top:0.35rem;padding-bottom:0.35rem}
 </style>
 </head>
 <body>
@@ -422,13 +396,13 @@ main:focus{outline:none}
           <div><dt>Buy now</dt><dd>75,420 <span>(EXECUTE fills at market)</span></dd></div>
           <div><dt>Stop</dt><dd class="dn">74,900 <span>(−0.7%)</span></dd></div>
           <div><dt>Target</dt><dd class="up">76,720 <span>(+1.7%)</span></dd></div>
-          <div><dt>Reward</dt><dd>2.5× the risk</dd></div>
-          <div><dt>Risk</dt><dd>≈ $6.89 if the stop hits <span>($100 margin × 10x)</span></dd></div>
+          <div><dt>Reward</dt><dd>2.5× <span class="tg-w">the risk</span></dd></div>
+          <div><dt>Risk</dt><dd>≈ $6.89 <span class="tg-w">if the stop hits</span> <span>($100 margin × 10x)</span></dd></div>
         </dl>
         <p class="tg-why"><b>Why:</b> 4h trend up, 1h agrees, 5m confirmed; stop beyond the last swing low, target at the next swing high.</p>
         <p class="tg-nfa">⚠️ Not financial advice. The bot finds setups that match its rules; it does not predict the outcome. Every trade can lose. The decision and the risk are yours.</p>
       </div>
-      <div class="tg-btns" aria-hidden="true"><span>✅ EXECUTE</span><span>⏭ SKIP</span></div>
+      <div class="tg-btns" aria-hidden="true"><span>✅ EXECUTE (MOCK)</span><span>⏭ SKIP</span></div>
     </div>
   </div>
 </section>
@@ -441,7 +415,7 @@ main:focus{outline:none}
       <p class="risk-line reveal">Leveraged futures can lose money fast, and a position that reaches its liquidation price loses its whole margin. These are paper results, not real-money results. Not financial advice.</p>
     </div>
     <div class="feat-visual glass-card reveal" id="bookPanel">
-      <div class="fv-header"><div class="fv-dot"></div><span>MOCK · <span class="fv-long">the operator's </span>paper books</span><span class="fv-upd" id="bkUpdated"></span></div>
+      <div class="fv-header"><span>MOCK · <span class="fv-long">the operator's </span>paper books</span><span class="fv-upd" id="bkUpdated"></span></div>
       <div class="book-tabs" role="group" aria-label="Choose a paper book" id="bkTabs"><button type="button" class="book-tab" data-venue="bingx" aria-pressed="true">BingX<span class="tab-sub">now</span></button><button type="button" class="book-tab" data-venue="bybit" aria-pressed="false">Bybit<span class="tab-sub">archive</span></button><button type="button" class="book-tab" data-venue="hyperliquid" aria-pressed="false">Hyperliquid<span class="tab-sub">side book</span></button></div>
       <p class="book-summary" id="bkSummary" aria-live="polite"></p>
       <div class="fv-body">
@@ -465,7 +439,7 @@ main:focus{outline:none}
 <section id="how" class="section">
   <div class="section-inner">
     <h2 class="section-h reveal">THREE SESSIONS.<br>ONE DECISION.</h2>
-    <p class="section-sub reveal">Pre-London, London, New York. Before each session the bot scans the market, checks its three-layer chart rules (smart-money concepts, or SMC) and sends you a card. Tap EXECUTE or SKIP, or switch on SUTAMM, the auto-execute mode, and qualifying setups are taken for you.</p>
+    <p class="section-sub reveal">Pre-London, London, New York. Before each session the bot scans the market, checks its three-layer chart rules (smart-money concepts, or SMC) and sends you a card, then keeps watching between sessions. Tap EXECUTE or SKIP, or switch on SUTAMM, the auto-execute mode, and qualifying setups are taken for you.</p>
     <div class="sess-row" id="sessions">
       <p class="sr-cap">Scan times, every day</p>
       <ol class="sr-list reveal">
@@ -478,18 +452,19 @@ main:focus{outline:none}
       <div class="how-item glass-card reveal"><h3>Connect BingX</h3><p>Once you're invited, create a BingX API key with read and trade permissions only and withdrawals switched off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></div>
       <div class="how-item glass-card reveal"><h3>Set Risk Profile</h3><p>Choose DEFAULT mode (fixed leverage and margin) or DYNAMIC mode, where the bot sizes each position from the setup's confidence and reward-to-risk.</p></div>
       <div class="how-item glass-card reveal"><h3>Bot Scans</h3><p>Before each session the bot fetches live BingX data, runs its three-layer check (the 4-hour trend, agreement on the 1-hour chart, confirmation on the 5-minute chart) and sends only the setups that pass every layer.</p></div>
-      <div class="how-item glass-card reveal"><h3>Approve or Skip</h3><p>One tap in Telegram. Stop and target go in with the order, and the position is tracked live until it hits one of them or you close it. No answer in ten minutes and the card is skipped for you.</p></div>
+      <div class="how-item glass-card reveal"><h3>Approve or Skip</h3><p>One tap in Telegram. Stop and target go in with the order, and the position is tracked live until it hits one of them or you close it. Ignore a card and nothing is placed; it expires on its own.</p></div>
     </div>
   </div>
 </section>
 <section id="features" class="section">
   <div class="section-inner">
     <h2 class="section-h reveal">EVERY RULE.<br>AUTOMATED.</h2>
+    <p class="section-sub reveal">The parts that run without you, and the limits they work to.</p>
     <div class="feat-layout">
       <div class="feat-list">
         <div class="feat-item glass-card reveal"><div><h3>SUTAMM Autonomous Mode</h3><p>Skip the tap. With SUTAMM on, setups that clear every gate execute without a confirmation window.</p></div></div>
         <div class="feat-item glass-card reveal"><div><h3>Dynamic Scanner</h3><p>Fetches the most active pairs from BingX. Drop a link (TradingView, an X post, an exchange URL) and the bot finds the pair and returns a scored setup.</p></div></div>
-        <div class="feat-item glass-card reveal"><div><h3>Liquidation Guard</h3><p>If a setup's stop sits too close to where the position would be liquidated, the bot lowers the leverage on the same margin, so the stop is hit first. A paper position that does reach its liquidation price is closed as liquidated, whole margin lost.</p></div></div>
+        <div class="feat-item glass-card reveal"><div><h3>Liquidation Guard</h3><p>If a setup's stop sits more than 70% of the way from entry to the liquidation price, the bot lowers the leverage on the same margin, so the stop is hit first. A paper position that does reach its liquidation price is closed as liquidated, whole margin lost.</p></div></div>
         <div class="feat-item glass-card reveal"><div><h3>Kill Rule</h3><p>Each automated strategy is judged on its own closed trades. Once one has 30 or more and is losing money after fees with 95% confidence, it stops opening trades, and the operator is alerted.</p></div></div>
       </div>
     </div>
@@ -499,9 +474,9 @@ main:focus{outline:none}
   <div class="section-inner">
     <h2 class="section-h">GOT<br>QUESTIONS?</h2>
     <div class="faq-list">
-      <details class="faq" name="faq"><summary><h3>Do I need to be online when the bot trades?</h3></summary><p>No. With SUTAMM on, the bot executes when every entry condition is met. With SUTAMM off, you get a Telegram card with EXECUTE and SKIP buttons; if you don't answer within 10 minutes, the trade is skipped.</p></details>
-      <details class="faq" name="faq"><summary><h3>Is my BingX API key safe?</h3></summary><p>It's encrypted with AES-256-GCM and stored on the bot's server, and the plain key is never sent anywhere else. Give it read and trade permissions only and switch withdrawals off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></details>
-      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The operator's book also tests automated strategies (QuadRot, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet. A fourth, POC VP, was switched off on 11 December 2026, when its 114 paper trades at the time showed it losing.</p></details>
+      <details class="faq" name="faq"><summary><h3>Do I need to be online when the bot trades?</h3></summary><p>No. With SUTAMM on, the bot executes when every entry condition is met. With SUTAMM off, you get a Telegram card with EXECUTE and SKIP buttons; if you don't answer, nothing is placed and the card expires on its own.</p></details>
+      <details class="faq" name="faq"><summary><h3>Is my BingX API key safe?</h3></summary><p>The key can only do what you allow on BingX. Give it read and trade permissions only and switch withdrawals off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></details>
+      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, it varies: a card arrives whenever a pair passes every rule, many days have none, and the busiest day in the record had about a dozen. The operator's book also tests automated strategies (QuadRot, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet. A fourth, POC VP, was switched off on 11 December 2026, when its 114 paper trades at the time showed it losing.</p></details>
       <details class="faq" name="faq"><summary><h3>Do I need a new BingX account?</h3></summary><p>No. You link the BingX account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
       <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, every trade of it. REAL mode places real orders on your BingX account.</p></details>
       <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active BingX USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
