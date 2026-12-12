@@ -346,6 +346,21 @@ main:focus{outline:none}
   .hero-right{order:1;margin:0 0 2.5rem}
   .hero-actions,#hero .join-note,.hero-numbers{order:2}
 }
+/* U-LANDING-CRIT7-20261212: verdict first in the book panel, folded detail, CTA note, phone hero paragraph */
+.book-all{font-size:1rem;font-weight:400;color:var(--text)}
+#bookPanel .book-summary{margin:0.95rem 1.5rem 0;font-size:1rem;font-weight:500;line-height:1.55;max-width:none;text-wrap:pretty}
+.fv-more{margin:1rem 0 0.25rem;border-top:1px solid var(--border)}
+.fv-more summary{cursor:pointer;padding:0.75rem 0;font-size:0.85rem;font-weight:500;color:var(--white)}
+.fv-more summary:hover{color:var(--claw)}
+.fv-more .fv-mix{margin:0 0 0.5rem}
+.fv-more:has(.fv-mix:empty),#bookPanel.is-error .fv-more{display:none}
+#cta .cta-note{margin:1rem 0 0}
+@media(max-width:900px){
+  #bookPanel .book-summary{margin:0.85rem 1.5rem 0;font-size:0.95rem}
+}
+@media(max-width:600px){
+  .hero-desc{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -363,7 +378,7 @@ main:focus{outline:none}
   </ul>
   <div class="nav-right">
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">🌙</button>
-    <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="nav-btn">📡 <span class="nb-full">Join Channel →</span><span class="nb-short">Join</span></a>
+    <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="nav-btn"><span aria-hidden="true">📡</span> <span class="nb-full">Join Channel →</span><span class="nb-short">Join</span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -378,7 +393,7 @@ main:focus{outline:none}
     <h1 class="hero-h1"><span class="dim">TRADE</span><br><span class="hot">LIKE A</span><br><span class="dim">MACHINE</span></h1>
     <p class="hero-desc">A rules-based trading bot for BingX perpetual futures, run from Telegram. Every setup has an entry, stop, target and reward-to-risk before you see it. Every paper trade is published, losses included. Funds never leave your BingX account. Your capital. Your keys.</p>
     <div class="hero-actions">
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill">📡 Join Channel</a>
+      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill"><span aria-hidden="true">📡</span> Join Channel</a>
       <a href="#book" class="btn-ghost">See the paper book</a>
     </div>
     <p class="join-note">@RightclawTrade is Clawmimoto's Telegram channel. Access is by invitation: ask there.</p>
@@ -389,7 +404,7 @@ main:focus{outline:none}
     </div>
   </div>
   <div class="hero-right">
-    <div class="terminal tg-card" role="img" aria-label="Example Telegram trade card: BTCUSDT long, buy 75,420, stop 74,900, target 76,720, reward 2.5 times the risk">
+    <div class="terminal tg-card" role="img" aria-label="Example Telegram trade card: BTCUSDT long, buy 75,420, stop 74,900, target 76,720, reward 2.5 times the risk. Not financial advice: every trade can lose.">
       <div class="tg-head"><span class="tg-avatar" aria-hidden="true">🦞</span><div><div class="tg-name">Clawmimoto bot</div><div class="tg-sub">example card · MOCK</div></div></div>
       <div class="tg-body" aria-hidden="true">
         <p class="tg-title">🔼 <b>BTCUSDT</b> · LONG · ✅ Ready</p>
@@ -413,16 +428,15 @@ main:focus{outline:none}
       <h2 class="section-h reveal">THE PAPER BOOK.<br>LOSSES INCLUDED.</h2>
       <p class="section-sub reveal">Every paper trade the operator's bot has made, read live from the database it writes to. Nothing is picked out or left out. The bot moved from Bybit to BingX on 8 December 2026, so each book is shown on its own, next to a separate Hyperliquid side book.</p>
       <p class="book-summary book-all reveal" id="bkAll"></p>
-      <p class="book-summary reveal" id="bkSummary" aria-live="polite"></p>
       <p class="risk-line reveal">Leveraged futures can lose money fast, and a position that reaches its liquidation price loses its whole margin. These are paper results, not real-money results. Not financial advice.</p>
     </div>
     <div class="feat-visual glass-card reveal" id="bookPanel">
       <div class="fv-header"><div class="fv-dot"></div><span>MOCK · <span class="fv-long">the operator's </span>paper books</span><span class="fv-upd" id="bkUpdated"></span></div>
-      <div class="book-tabs" role="group" aria-label="Choose a paper book"><button type="button" class="book-tab" data-venue="bingx" aria-pressed="true">BingX<span class="tab-sub">now</span></button><button type="button" class="book-tab" data-venue="bybit" aria-pressed="false">Bybit<span class="tab-sub">archive</span></button><button type="button" class="book-tab" data-venue="hyperliquid" aria-pressed="false">Hyperliquid<span class="tab-sub">side book</span></button></div>
+      <div class="book-tabs" role="group" aria-label="Choose a paper book" id="bkTabs"><button type="button" class="book-tab" data-venue="bingx" aria-pressed="true">BingX<span class="tab-sub">now</span></button><button type="button" class="book-tab" data-venue="bybit" aria-pressed="false">Bybit<span class="tab-sub">archive</span></button><button type="button" class="book-tab" data-venue="hyperliquid" aria-pressed="false">Hyperliquid<span class="tab-sub">side book</span></button></div>
+      <p class="book-summary" id="bkSummary" aria-live="polite"></p>
       <div class="fv-body">
         <p class="fv-state" id="bookState" role="status">Loading the paper book…</p>
         <button type="button" class="book-tab book-retry" id="bkRetry" hidden>Try again</button>
-        <p class="fv-mix" id="bkMix"></p>
         <div class="metric-row"><span class="mr-label">Closed trades</span><span class="mr-val neu" id="bkTrades">—</span></div>
         <div class="metric-row"><span class="mr-label">Win rate</span><span class="mr-val neu" id="bkWin">—</span></div>
         <div class="metric-row"><span class="mr-label">Net P&amp;L after fees</span><span class="mr-val neu" id="bkPnl">—</span></div>
@@ -430,6 +444,7 @@ main:focus{outline:none}
         <div class="metric-row"><span class="mr-label">Open positions (not in the P&amp;L)</span><span class="mr-val neu" id="bkOpen">—</span></div>
         <div class="mini-chart"><svg id="bkCurve" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Paper balance over time"></svg></div>
         <div class="curve-axis"><span id="bkStart"></span><span id="bkLow"></span><span id="bkEnd"></span></div>
+        <details class="fv-more" id="bkMore"><summary id="bkMixSum">What's in this book</summary><p class="fv-mix" id="bkMix"></p></details>
         <p class="fv-note"><span id="bkNote">Paper trading from a $10,000 start.</span> Not real money. Fees and losses included. Last closed trade: <span id="bkLast">—</span>.</p>
         <a class="fv-link" href="https://clawmimoto-backtests.vercel.app/?gate=anyone&amp;tg=7093901111&amp;x=tg7093901111&amp;pid=CM-7093901111-tg7093901111-edc0a79a" target="_blank" rel="noopener">See every trade, all three books in one list&nbsp;→</a>
         <noscript><p class="fv-note">Turn on JavaScript to load the figures, or open the full book with the link above.</p></noscript>
@@ -444,7 +459,7 @@ main:focus{outline:none}
     <div class="sess-row" id="sessions">
       <p class="sr-cap">Scan times, every day</p>
       <ol class="sr-list reveal">
-        <li class="sr pl"><span class="sr-name">Pre-London</span><span class="sr-time"><span class="sess-clock" data-utc="21:45">05:45 SGT</span></span><span class="sr-when">Before Asian markets open</span></li>
+        <li class="sr pl"><span class="sr-name">Pre-London</span><span class="sr-time"><span class="sess-clock" data-utc="21:45">05:45 SGT</span></span><span class="sr-when">First scan of the day, ahead of Asia and London</span></li>
         <li class="sr lo"><span class="sr-name">London</span><span class="sr-time"><span class="sess-clock" data-utc="07:45">15:45 SGT</span></span><span class="sr-when">Around the London open</span></li>
         <li class="sr ny"><span class="sr-name">New York</span><span class="sr-time"><span class="sess-clock" data-utc="12:45">20:45 SGT</span></span><span class="sr-when">Before the US open</span></li>
       </ol>
@@ -476,7 +491,7 @@ main:focus{outline:none}
     <div class="faq-list">
       <details class="faq" name="faq"><summary><h3>Do I need to be online when the bot trades?</h3></summary><p>No. With SUTAMM on, the bot executes when every entry condition is met. With SUTAMM off, you get a Telegram card with EXECUTE and SKIP buttons; if you don't answer within 10 minutes, the trade is skipped.</p></details>
       <details class="faq" name="faq"><summary><h3>Is my BingX API key safe?</h3></summary><p>It's encrypted with AES-256-GCM and stored on the bot's server, and the plain key is never sent anywhere else. Give it read and trade permissions only and switch withdrawals off, so the key can't move your funds. Delete the key on BingX at any time to cut the bot off.</p></details>
-      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The operator's book also tests automated strategies (QuadRot, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet. A fourth, POC VP, was switched off on 11 December 2026 after 114 paper trades showed it losing.</p></details>
+      <details class="faq" name="faq"><summary><h3>How many trades can I expect per day?</h3></summary><p>From SMC setups, at most one per session, so three a day, and most sessions find none. The operator's book also tests automated strategies (QuadRot, Donchian and a New York session test) on their own schedules; they aren't open to invited users yet. A fourth, POC VP, was switched off on 11 December 2026, when its 114 paper trades so far showed it losing.</p></details>
       <details class="faq" name="faq"><summary><h3>Do I need a new BingX account?</h3></summary><p>No. You link the BingX account you already have with an API key. Access to the bot is by invitation for now: ask in the Telegram channel.</p></details>
       <details class="faq" name="faq"><summary><h3>What is MOCK mode?</h3></summary><p>MOCK mode runs the same rules on paper: no real orders, with fees counted. It shows how the rules behave, not what they will earn. The operator's MOCK book is <a href="#book">public on this page</a>, losses included. REAL mode places real orders on your BingX account.</p></details>
       <details class="faq" name="faq"><summary><h3>What pairs does the bot trade?</h3></summary><p>The scanner picks the most active BingX USDT perpetuals before each session, by volume and price movement, so the list changes with the market. Typical pairs include BTC, ETH and SOL.</p></details>
@@ -489,7 +504,7 @@ main:focus{outline:none}
     <h2 class="cta-h reveal">LET THE<br><span class="cta-acc">RULES</span><br>TRADE.</h2>
     <p class="cta-sub reveal">The bot posts its session alerts and trade cards in the @RightclawTrade Telegram channel, and early access starts there too. Every paper trade is public, so you can judge the rules yourself.</p>
     <div class="cta-actions reveal">
-      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill">📡 Join @RightclawTrade</a>
+      <a href="https://t.me/RightclawTrade" target="_blank" rel="noopener" class="btn-fill"><span aria-hidden="true">📡</span> Join @RightclawTrade</a>
       <a href="#book" class="btn-ghost">See the paper book</a>
     </div>
     <p class="join-note cta-note">Access is by invitation: ask in the channel.</p>
