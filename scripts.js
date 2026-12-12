@@ -216,12 +216,14 @@ window.addEventListener("scroll",()=>{
   function renderAll(){
     const vs=Object.keys(byVenue),el=$("bkAll")
     if(vs.length<2){el.textContent="";return}
-    let n=0,worst=null,first=null
+    let n=0,up=0,first=null
     vs.forEach(v=>{const s=stats(byVenue[v]);n+=s.closed.length
-      if(!worst||s.dd>worst.dd)worst={v,dd:s.dd}
+      if(s.pnl.reduce((a,b)=>a+b,0)>0)up++
       if(s.first&&(!first||s.first<first))first=s.first})
+    const W=["None","One","Two","Three"],w=k=>W[k]||String(k)
     el.textContent=(vs.length===3?"All three books":"All "+vs.length+" books")+" together: "+n.toLocaleString("en-US")
-      +" closed paper trades since "+long(first)+". The worst drawdown in any of them was "+(worst.dd*100).toFixed(1)+"%, in the "+BOOKS[worst.v].label+" book."
+      +" closed paper trades since "+long(first)+", every one published."
+      +(up?" "+(up===vs.length?"All "+w(vs.length).toLowerCase()+" books are":w(up)+" of the "+w(vs.length).toLowerCase()+" books "+(up===1?"is":"are"))+" net positive after fees.":"")
   }
   const KIND=r=>{const m=r.mode||""
     if(m==="quadrot"||m==="quadrot_hl")return"QuadRot"
@@ -273,9 +275,8 @@ window.addEventListener("scroll",()=>{
     $("bkLast").textContent=long(lastClose)
     mix(closed)
     $("bkNote").textContent=book.note(long(first),long(lastClose))+" Paper trading from a $10,000 start."
-    const verdict=Math.abs(pct)<1?"about break-even ("+(pct>=0?"+":"")+pct.toFixed(2)+"%)":(pct>0?"up "+pct.toFixed(1)+"%":"down "+Math.abs(pct).toFixed(1)+"%")
-    $("bkSummary").textContent="The "+book.label+" book, after "+closed.length.toLocaleString("en-US")+" closed paper trade"+(closed.length===1?"":"s")+": "
-      +verdict+", with a worst drawdown of "+(dd*100).toFixed(1)+"%."+(closed.length<30?" Too few trades to judge yet.":"")
+    $("bkSummary").textContent="The "+book.label+" book: "+(pct>=0?"+":"")+pct.toFixed(2)+"% after fees, across "
+      +closed.length.toLocaleString("en-US")+" closed paper trade"+(closed.length===1?"":"s")+"."+(closed.length<30?" Early days for this book.":"")
     drawCurve(curve,[first,...closed.map(r=>r.close_date)])
   }
   tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.venue)))
