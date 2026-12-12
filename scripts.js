@@ -236,14 +236,20 @@ window.addEventListener("scroll",()=>{
     if(m==="manual_legacy")return"older manual trades"
     if(m==="scalp")return"scalp"
     return"other"}
-  const OPS=["QuadRot","POC VP","Donchian","NY session"]
-  const and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]
+  const OPS=["QuadRot","POC VP","Donchian","NY session"],USER=["tapped cards","SUTAMM"]
+  const GLOSS={"QuadRot":"5-minute momentum","POC VP":"volume levels, switched off 11 Dec","Donchian":"daily channel breakouts","NY session":"New York hours test"}
+  const cnt=x=>"<b>"+x.toLocaleString("en-US")+"</b>"
   function mix(closed){
-    const c={};closed.forEach(r=>{const k=KIND(r);c[k]=(c[k]||0)+1})
-    const parts=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>"<b>"+c[k].toLocaleString("en-US")+"</b> "+k)
-    const ops=OPS.filter(k=>c[k])
-    $("bkMix").innerHTML="What's in it: "+parts.join(" · ")+"."
-      +(ops.length?" "+and(ops)+(ops.length>1?" run":" runs")+" only on the operator's book; invited users can't switch "+(ops.length>1?"them":"it")+" on yet.":"")
+    const c={},net={}
+    closed.forEach(r=>{const k=KIND(r);c[k]=(c[k]||0)+1;net[k]=(net[k]||0)+(+r.profit_abs||0)})
+    const by=ks=>ks.filter(k=>c[k]).sort((a,b)=>c[b]-c[a])
+    const u=by(USER),un=u.reduce((s,k)=>s+c[k],0),uv=u.reduce((s,k)=>s+net[k],0)
+    const ops=by(OPS),rest=by(Object.keys(c).filter(k=>!USER.includes(k)&&!OPS.includes(k)))
+    let h='<span class="mx"><b>What invited users run</b> (cards you tap, plus SUTAMM auto-execute): '
+      +(un?cnt(un)+" closed trade"+(un>1?"s":"")+', net <b class="'+(uv>=0?"up":"dn")+'">'+money(uv)+"</b>"+(un<30?". Too few to judge yet.":"."):"none in this book.")+"</span>"
+    if(ops.length)h+='<span class="mx"><b>Operator-only tests</b>, not open to invited users: '+ops.map(k=>cnt(c[k])+" "+k+" ("+GLOSS[k]+")").join(" · ")+".</span>"
+    if(rest.length)h+='<span class="mx">Also in this book: '+rest.map(k=>cnt(c[k])+" "+k).join(" · ")+".</span>"
+    $("bkMix").innerHTML=h
   }
   function show(venue){
     if(!loaded)return
@@ -315,4 +321,13 @@ window.addEventListener("scroll",()=>{
     el.textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" your time"
     el.title=sgt
   })
+})();
+
+/* U-LANDING-CRIT6-20261212: on phones the theme toggle lives in the menu; it drives the header button */
+(function(){
+  const b=document.getElementById("themeBtn2"),main=document.getElementById("themeBtn")
+  if(!b||!main)return
+  const sync=()=>{b.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️ Light theme":"🌙 Dark theme"}
+  sync()
+  b.addEventListener("click",()=>{main.click();sync()})
 })();
