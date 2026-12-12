@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T13:00:00Z",
+  "title": "Design System: Clawmimoto",
+  "extensions": {
+    "colorMeta": {
+      "claw-orange": { "role": "primary", "displayName": "Signal Orange", "canonical": "#FF5500", "tonalRamp": ["#3D1400", "#6B2300", "#993200", "#C74100", "#FF5500", "#FF8040", "#FFB08A", "#FFE0D1"] },
+      "night-navy": { "role": "neutral", "displayName": "Night Navy", "canonical": "#03050D", "tonalRamp": ["#03050D", "#080E1C", "#0D1526", "#1A2338", "#2E3A55", "#5A6A85", "#B5C0D6", "#EEF2FF"] },
+      "moonlight": { "role": "neutral", "displayName": "Moonlight", "canonical": "#EEF2FF" },
+      "gain-teal": { "role": "figure", "displayName": "Gain Teal", "canonical": "#00D4AA" },
+      "loss-red": { "role": "figure", "displayName": "Loss Red", "canonical": "#FF3B5C" },
+      "claw-ink-light": { "role": "primary", "displayName": "Ember Ink (light theme orange text)", "canonical": "#B83F00" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero slogan only, two-tone." },
+      "headline": { "displayName": "Headline", "purpose": "Two-line section slogans in caps." },
+      "data": { "displayName": "Data", "purpose": "Every checkable figure, time and price, tabular." }
+    },
+    "shadows": [
+      { "name": "panel-lift", "value": "0 4px 24px rgba(0,0,0,0.3)", "purpose": "Cards and the book panel at rest." },
+      { "name": "artifact-lift", "value": "0 40px 80px rgba(0,0,0,0.6)", "purpose": "The example Telegram card only." }
+    ],
+    "motion": [
+      { "name": "reveal", "value": "opacity 0.6s ease, transform 0.6s ease (32px rise)", "purpose": "Section fade-in on scroll; off under reduced motion." },
+      { "name": "state", "value": "0.15s–0.25s ease", "purpose": "Hover and selection changes." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "900px" },
+      { "name": "phone", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Join the channel. The only filled orange button.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Join Channel</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FF5500,#FF8040);color:#03050D;padding:0.85rem 1.8rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.95rem;text-decoration:none;transition:transform 0.25s}.ds-btn-primary:hover{transform:translateY(-2px)}.ds-btn-primary:focus-visible{outline:2px solid #FF8040;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: See the paper book.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">See the paper book</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;background:rgba(255,255,255,0.04);color:#EEF2FF;border:1px solid rgba(255,255,255,0.1);padding:0.85rem 1.8rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.95rem;text-decoration:none;transition:border-color 0.25s}.ds-btn-ghost:hover{border-color:rgba(255,255,255,0.25)}.ds-btn-ghost:focus-visible{outline:2px solid #FF8040;outline-offset:3px}"
+    },
+    {
+      "name": "Book Tabs",
+      "kind": "nav",
+      "refersTo": "book-tab",
+      "description": "Venue switcher in the paper book; selected tab is a solid orange fill.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">BingX · now</button><button class=\"ds-tab\" aria-pressed=\"false\">Bybit · archive</button><button class=\"ds-tab\" aria-pressed=\"false\">Hyperliquid · side book</button></div>",
+      "css": ".ds-tabs{display:flex;gap:6px}.ds-tab{font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;min-height:44px;padding:0 0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.07);background:transparent;color:#7B8FAD;cursor:pointer;transition:color .15s,border-color .15s}.ds-tab:hover{color:#EEF2FF}.ds-tab[aria-pressed=\"true\"]{background:#FF5500;border-color:#FF5500;color:#03050D}.ds-tab:focus-visible{outline:2px solid #FF8040;outline-offset:3px}"
+    },
+    {
+      "name": "Metric Row",
+      "kind": "custom",
+      "refersTo": "book-panel",
+      "description": "One figure in the book panel: DM Sans label, mono tabular value, teal or red only for real results.",
+      "html": "<div class=\"ds-metric\"><span>Net P&amp;L after fees</span><span class=\"ds-up\">+$44.76 (+0.45%)</span></div><div class=\"ds-metric\"><span>Largest drop from a peak</span><span class=\"ds-dn\">-0.5% <small>from $10,009</small></span></div>",
+      "css": ".ds-metric{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.04);font-family:'DM Sans',sans-serif;font-size:0.82rem;color:#7B8FAD;background:#080E1C}.ds-metric span:last-child{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:#EEF2FF}.ds-metric .ds-up{color:#00D4AA}.ds-metric .ds-dn{color:#FF3B5C}.ds-metric small{color:#7B8FAD;font-size:0.85em}"
+    },
+    {
+      "name": "Scan-time Clock",
+      "kind": "custom",
+      "refersTo": "book-panel",
+      "description": "One of three session cells: colour bar, Bebas name, mono time in visitor time, one-line label.",
+      "html": "<div class=\"ds-clock\"><span class=\"ds-clock-name\">London</span><span class=\"ds-clock-time\">15:45 SGT</span><span class=\"ds-clock-when\">Around the London open</span></div>",
+      "css": ".ds-clock{position:relative;display:block;padding:1.15rem 1.4rem 1.1rem;background:#080E1C;border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;max-width:260px}.ds-clock::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#3B82F6}.ds-clock-name{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.05em;color:#EEF2FF}.ds-clock-time{display:block;font-family:'JetBrains Mono',monospace;font-size:0.95rem;color:#EEF2FF;margin:0.3rem 0 0.15rem}.ds-clock-when{display:block;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:#7B8FAD}"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "card",
+      "refersTo": "faq-item",
+      "description": "Native details/summary, mono plus marker.",
+      "html": "<details class=\"ds-faq\"><summary>Is my BingX API key safe?</summary><p>It's encrypted and stored on the bot's server. Give it read and trade permissions only.</p></details>",
+      "css": ".ds-faq{border:1px solid rgba(255,255,255,0.07);border-radius:12px;background:rgba(255,255,255,0.02);font-family:'DM Sans',sans-serif;color:#EEF2FF}.ds-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:1.05rem 1.25rem;font-weight:600}.ds-faq summary::after{content:'+';font-family:'JetBrains Mono',monospace;color:#FF8040}.ds-faq summary:hover{color:#FF8040}.ds-faq p{padding:0 1.25rem 1.1rem;color:#7B8FAD;line-height:1.7}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open Ledger",
+    "overview": "The page is a public trading record first and marketing second. Two artifacts carry it: the example Telegram trade card in the hero, and the live paper book with its tabs, figures and curve. Everything else on the page exists to introduce, explain or point back to those two. Slogans are loud and short; the record underneath them is plain, exact and complete. The frame is a dark trading terminal at night: near-black navy, one signal orange, moonlight text, and numbers set in a monospace with tabular figures. The atmosphere comes from the artifacts and the type, not from decoration.",
+    "keyCharacteristics": [
+      "Evidence leads: the example card and the live book are the two largest designed objects.",
+      "One accent (signal orange) for action and selection only.",
+      "Gain teal and loss red appear only on real figures.",
+      "All-caps Bebas for slogans; DM Sans for reading; JetBrains Mono for every number, time and label.",
+      "Dark by default, light by choice, both AA."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Orange means \"act here\" or \"you are here\". If an element is orange and isn't a button, the selected tab, the wordmark or a link, it's wrong.", "section": "colors" },
+      { "name": "The Figures Only Rule", "body": "Teal and red are reserved for real numbers. Never use them for decoration, icons or section accents.", "section": "colors" },
+      { "name": "The Mono Means Measured Rule", "body": "Any number a visitor might check (price, %, balance, count, time) is set in JetBrains Mono with tabular figures. Prose numbers inside sentences stay in DM Sans.", "section": "typography" },
+      { "name": "The Two-Line Slogan Rule", "body": "Section headlines are two lines, each a short sentence ending in a full stop, in caps. One per section.", "section": "typography" },
+      { "name": "The Evidence First Rule", "body": "On every width, the first thing below each headline in the hero and the book is either an action or a real artifact (card, panel), never a decorative block.", "section": "layout" },
+      { "name": "The No Glow Rule", "body": "No coloured shadows, glows or radial colour washes. Depth is black shadow and tonal panels; orange never casts light.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the example card and the book panel as the two largest designed objects on the page.",
+      "Do set every checkable figure in JetBrains Mono with tabular figures.",
+      "Do keep gain teal and loss red for real numbers only, with the light-theme inks (gain-teal-light, loss-red-light, claw-ink-light) in light theme.",
+      "Do keep MOCK / paper labels visible on the card and the book.",
+      "Do check every change at 390px and desktop, in dark and light theme, including the book's error state."
+    ],
+    "donts": [
+      "Don't add canvas effects, radial glows, coloured box-shadows, grid backgrounds, ghost numerals or emoji icon tiles (owner decision 2026-12-12).",
+      "Don't use orange for anything but action, selection, the wordmark and links.",
+      "Don't add a second accent colour; the session codes live on the clocks only.",
+      "Don't put hardcoded performance numbers anywhere; every figure comes from the live book.",
+      "Don't add a section, a nav item or a headline outside the fixed section order without changing this file first."
+    ]
+  }
+}
